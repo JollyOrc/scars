@@ -85,6 +85,7 @@ Each SCAR covers:
 | [SCAR-043](SCAR-043-count-over-generated-output.md) | A count over a folder includes generated output | Verification / Tooling | Medium | webpage-export |
 | [SCAR-044](SCAR-044-whole-tree-check-before-its-ticket.md) | A whole-tree check is assigned to a ticket that cannot make it green | Process / Specification | Low | webpage-export |
 | [SCAR-045](SCAR-045-fix-measured-only-in-the-test-environment.md) | A fix is measured only in the test environment and fails where the user runs it | Verification / Requirements | High | webpage-export |
+| [SCAR-046](SCAR-046-second-form-of-output-not-checked.md) | An output that ships in two forms is checked only in the one the checker looks at | Verification / Acceptance | Low | roa-character-sheets |
 
 ## Former numbers (before 2026-11-05)
 
@@ -355,3 +356,8 @@ which it can be green.
 A failure seen only in the user's environment is fixed by an approach
 measured there before the story builds on it; every claim names the
 environment it was measured in.
+
+**Every form of the output is checked** (SCAR-046)
+When a build ships more than one form (a PDF and its editable document),
+name each form and its reader, test each by program, and let the manual
+check open each one.
