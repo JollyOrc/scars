@@ -203,6 +203,11 @@ the restore is wrong, every later mutant tests something else, and the report
   was found 0 times because two of its spaces were U+00A0; the match count
   stopped the edit before any write, `od -c` showed the two characters, and the
   second attempt matched them.
+- A mutant is run only with test files that are green without it, and a
+  file that is red before the run is not part of it. Example (2026-11-22,
+  roa-character-sheets US-002 #8): a mutant was counted "killed" because a
+  still-red test file of a later ticket ran beside it; run with its own test
+  file only, it survived, and a test was added.
 - Applies next to: every mutation run, every scripted refactor, probe setups
   that write into the project, install scripts, manual-check fixtures,
   commits and publishes after a manual check, new files written by a tool.

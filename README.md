@@ -86,6 +86,7 @@ Each SCAR covers:
 | [SCAR-044](SCAR-044-whole-tree-check-before-its-ticket.md) | A whole-tree check is assigned to a ticket that cannot make it green | Process / Specification | Low | webpage-export |
 | [SCAR-045](SCAR-045-fix-measured-only-in-the-test-environment.md) | A fix is measured only in the test environment and fails where the user runs it | Verification / Requirements | High | webpage-export |
 | [SCAR-046](SCAR-046-second-form-of-output-not-checked.md) | An output that ships in two forms is checked only in the one the checker looks at | Verification / Acceptance | Low | roa-character-sheets |
+| [SCAR-047](SCAR-047-parallel-tests-share-a-writable-folder.md) | Test files that run in parallel write the same folder | Verification / Test tooling | Low | roa-character-sheets |
 
 ## Former numbers (before 2026-11-05)
 
@@ -282,6 +283,7 @@ creates), not only what the installer writes.
 A scripted edit leaves out files that change only with the user's approval.
 A snapshot that may be restored as it is gets a content check, not only a
 checksum.
+A mutant counts only against test files that are green without it.
 The checksum list itself is checked before use (line count equals file count,
 all `OK`, names with spaces handled); a difference the run did not cause is
 reported and restored only from a byte-identical backup.
@@ -361,3 +363,9 @@ environment it was measured in.
 When a build ships more than one form (a PDF and its editable document),
 name each form and its reader, test each by program, and let the manual
 check open each one.
+
+**A writable folder has one owner in a test run** (SCAR-047)
+A folder a test writes is private to that test or written once in the
+runner's global setup and only read afterwards; test files that run a
+product writing a fixed folder are serialised, with the reason beside the
+setting. Unplanned skipped tests are a failure to investigate.
