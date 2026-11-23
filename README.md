@@ -87,6 +87,7 @@ Each SCAR covers:
 | [SCAR-045](SCAR-045-fix-measured-only-in-the-test-environment.md) | A fix is measured only in the test environment and fails where the user runs it | Verification / Requirements | High | webpage-export |
 | [SCAR-046](SCAR-046-second-form-of-output-not-checked.md) | An output that ships in two forms is checked only in the one the checker looks at | Verification / Acceptance | Low | roa-character-sheets |
 | [SCAR-047](SCAR-047-parallel-tests-share-a-writable-folder.md) | Test files that run in parallel write the same folder | Verification / Test tooling | Low | roa-character-sheets |
+| [SCAR-048](SCAR-048-form-writing-space-drawn-over.md) | A printed form is drawn over the places where its user writes | Requirements / Design | Medium | roa-character-sheets |
 
 ## Former numbers (before 2026-11-05)
 
@@ -369,3 +370,8 @@ A folder a test writes is private to that test or written once in the
 runner's global setup and only read afterwards; test files that run a
 product writing a fixed folder are serialised, with the reason beside the
 setting. Unplanned skipped tests are a failure to investigate.
+
+**A form keeps room where its user writes** (SCAR-048)
+List every place a printed form is written on and the room each needs;
+check that room by program as a clear zone; a mark meant to be filled in
+carries its label beside it, never inside.
