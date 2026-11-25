@@ -198,7 +198,7 @@ the restore is wrong, every later mutant tests something else, and the report
   (`od -c`, Python `repr`) and build the match string from that output, not
   from the rendered or retyped text; check every match of every file before
   the first write. Notes typed on a Mac carry non-breaking spaces (U+00A0)
-  that look like spaces. Example (2026-11-20, roa-bestiary palette script,
+  that look like spaces. Example (2026-11-20, the control project's palette script,
   the one-time edits of a vault): the match for a colour list in a vault note
   was found 0 times because two of its spaces were U+00A0; the match count
   stopped the edit before any write, `od -c` showed the two characters, and the
