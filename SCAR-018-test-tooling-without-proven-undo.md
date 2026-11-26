@@ -200,6 +200,17 @@ the restore is wrong, every later mutant tests something else, and the report
   0.25.0, before it ran. In the same story a `git rm --cached` ran while a
   test file was being removed, without the owner's word; it failed on a wrong
   path and changed nothing.
+- A script's name does not say what it runs: before a script is used as a gate
+  step, read its whole chain in `package.json` (and the files it calls), and
+  run only the parts the step needs. A `build` may also deploy, write release
+  files or publish. Example (2026-11-26, Vault Compiler US-7.5 G4): `npm run
+  build` was run as a gate check; its chain is typecheck, lint, tests, bundle,
+  `deploy` and `release`, and `release` rewrote the tracked
+  `releases/obsidian-vault-compiler-v0.26.0.zip` with unreleased code under the
+  released version's name. Found from the script's output; the zip was restored
+  from HEAD and proven by `git hash-object`. The test build that followed used
+  only the bundler and `deploy.mjs` with its target set; `npm run build` ran
+  again only as release step 3, where the release checklist names it.
 - Before an exact-match edit of a file written by hand (a note, a style
   guide), print the target lines with invisible characters made visible
   (`od -c`, Python `repr`) and build the match string from that output, not
