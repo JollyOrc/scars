@@ -1,8 +1,8 @@
-# SCAR gates — shared by the three plugins
+# SCAR gates — shared by the four plugins
 
 Which SCARs are checked again at which gate (agent rule 9 of
-[`AGENT-RULES.md`](AGENT-RULES.md)). One table for all three projects since
-2026-11-10; until then each project kept its own (Obsidian2Typst in
+[`AGENT-RULES.md`](AGENT-RULES.md)). One table for all projects since
+2026-11-10 (Game Card Creator joined 2026-11-11); until then each project kept its own (Obsidian2Typst in
 `docs/process/state-directory.md`, obsidian-webpage-export in
 `docs/process/scar-gates.md`, before 2026-11-05 a column of this
 repository's index).

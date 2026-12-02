@@ -1,7 +1,8 @@
 # SCARs — Situation, Cause, Action, Resolution
 
-This repository holds the **SCAR documents** shared by three projects:
-Obsidian2Typst, the Obsidian Vault Compiler and obsidian-webpage-export. A
+This repository holds the **SCAR documents** shared by four projects:
+Obsidian2Typst, the Obsidian Vault Compiler, obsidian-webpage-export and
+Game Card Creator (since 2026-11-11). A
 SCAR is a post-incident writeup for something that went wrong during
 development. Each one is written to be project-independent: the lesson should
 apply to any software project, not just the one where it happened.
@@ -9,10 +10,10 @@ Project-specific implementation bugs live in each project's git history;
 SCARs are for patterns that will recur if not consciously addressed.
 
 Each project includes this repository as a git submodule at `scars/`, so all
-three read the same files under the same numbers.
+four read the same files under the same numbers.
 
 [`AGENT-RULES.md`](AGENT-RULES.md) holds the development directives the
-three projects share (process steps 0 to 4, the SCAR gates G0 to G5, code
+four projects share (process steps 0 to 4, the SCAR gates G0 to G5, code
 style, agent rules 1 to 15); each project's `CLAUDE.md` imports it with
 `@scars/AGENT-RULES.md` and adds its own specifics. Which SCARs are checked
 again at which gate is the shared table [`GATES.md`](GATES.md); a new SCAR

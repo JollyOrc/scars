@@ -1,7 +1,7 @@
-# Agent rules shared by the three plugins
+# Agent rules shared by the four plugins
 
 The common development directives of Obsidian2Typst, the Obsidian Vault
-Compiler and obsidian-webpage-export. Each project's `CLAUDE.md` imports this
+Compiler, obsidian-webpage-export and Game Card Creator. Each project's `CLAUDE.md` imports this
 file with the line `@scars/AGENT-RULES.md` and adds only what is its own: the
 project context, where things are, its quality gate commands, its
 architecture, the meaning of rules 1, 2 and 5 to 8 for
