@@ -36,6 +36,12 @@ bug report.
 - Classify every difference: list the lockfile packages whose versions
   moved, find which of them reach the artefact, and diff the artefact to see
   the actual code change (here: 8 lines, one package).
+- When the diff of a minified artefact is mostly renamed identifiers (one
+  added function renames many), classify it on unminified builds of both
+  versions made with the same bundler, entry and externals; the meaningful
+  difference is then a few lines. Example (2026-12-02, Vault Compiler #149):
+  a 58.7 KB minified diff was the added escaping function, its 12 calls and
+  one removed loop.
 - Pin a runtime dependency that a development tool would move, or accept the
   move as a decision of the user with its reason (security fix, bug fix);
   never let it pass silently.

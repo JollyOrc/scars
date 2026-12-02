@@ -265,5 +265,14 @@ more blocks the next correct change.
   the tests found three fuzz tests passing the random message as the
   ignored first parameter (they fuzzed nothing) and a section-reset test
   without the setting added two stories later.
+- A check that finds pieces inside the strings or template literals of
+  source code (an insertion between two markers, a call inside a string)
+  reads them with the language's own parser, not with a regular expression
+  over the file: a regex pairs a marker in one string with a far marker in
+  another, and breaks on quotes and backticks inside strings. Example
+  (2026-12-02, Vault Compiler US-8.6 G2): two regex versions of "every
+  insertion into an HTML comment goes through the escaping function" found 4
+  insertions or paired a lone `'<!--'` with a distant `-->`; the TypeScript
+  parser found all 12.
 - Applies next to: text checks over source files, guards over generated
   output, wiring tests, fakes of a framework.
