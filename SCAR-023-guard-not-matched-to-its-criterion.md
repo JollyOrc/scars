@@ -63,8 +63,16 @@ more blocks the next correct change.
   the real consumer. Checking where a call is (after X, outside block Y) is
   not checking the statement: match it whole, with its arguments, at the
   nesting level the criterion asks for. Example (2026-10-31, Vault Compiler
-  US-4.10): the check now matches `\n  const directives = applyMapDirectives(svg,
-  mapDocId(code), parseMapDirectives(code));` at function level.
+  US-4.10): the check matches the call `applyMapDirectives(svg,
+  mapDocId(code), parseMapDirectives(code))` at function level (since
+  2026-12-02 with `\s*` between its tokens: see the next point).
+- A text check over source reads the code, not its comments, and allows any
+  whitespace, line break and trailing comma between the tokens it matches:
+  a formatter run must leave it green. Recurrence (2026-12-02, Vault
+  Compiler US-7.6): a test of the release steps' order matched the step
+  names in the file's header prose before the code (#142); the Prettier
+  reformat broke seven checks that matched one-line calls and `{ name`
+  (#146). Each was loosened to whitespace only and proven by a mutant.
 - Every test input is one the real producer can give (a list the store always
   sorts stays sorted) and is named for the branch it reaches. A surviving
   mutant is read first as a test input that cannot reach the mutated rule.
@@ -249,5 +257,13 @@ more blocks the next correct change.
   heading initial was set by advance widths and the visible gap came from the
   side bearings; a title rule measured text frames, about 1.25 em taller than
   the letters, and moved a title that fitted.
+- Tests are type-checked like the source (the same strict configuration
+  over the test folder). A call that does not fit its function's signature
+  tests something else, and a hand-written list of "every key" misses the
+  keys added later: derive such lists from the type or the defaults.
+  Example (2026-12-02, Vault Compiler US-7.6 #145): the first type check of
+  the tests found three fuzz tests passing the random message as the
+  ignored first parameter (they fuzzed nothing) and a section-reset test
+  without the setting added two stories later.
 - Applies next to: text checks over source files, guards over generated
   output, wiring tests, fakes of a framework.

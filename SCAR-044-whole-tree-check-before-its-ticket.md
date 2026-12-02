@@ -33,5 +33,10 @@ written before any code (SCAR-003).
   ticket whose files it reads, or scope it to the files that exist.
 - A ticket that cannot meet its definition of done for this reason says so in
   its issue, with the evidence (the errors are all in other tickets' files).
+- A ticket that wires a folder of tests into the gate (a test script, a
+  build) marks the tests in it that belong to later tickets as skipped, each
+  with the ticket that removes the skip; otherwise the gate is red for every
+  ticket in between. Example (2026-12-02, Vault Compiler US-7.6 #144): the
+  tooling tests joined `npm test`; four waited for #145 and #146.
 - Applies next to: gate scripts, link checkers, coverage thresholds, any
   "everything passes" test written before the code.

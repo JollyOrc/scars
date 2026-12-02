@@ -79,5 +79,10 @@ test; the rest was taken from expectation, not from the tool.
   Creator's manual says only the wrapped band is taller. The G2 measurement had
   shown per-card heights 7.55 / 7.55 / 11.34 mm and was reported as "the common
   height +1.6 mm". The tester found the difference; the step was corrected.
+- A minimum version a story states (Node.js, a host app) is the highest of
+  the minimums of every tool involved, each read from its own `engines` or
+  release notes, not one tool's. Example (2026-12-02, Vault Compiler US-7.6
+  AC-5): the story said Node 22.12 (vitest 5) while eslint 10 needs ^22.13;
+  the G0 review had both numbers. Corrected at #143.
 - Applies next to: compiler and renderer behaviour, Obsidian API timing and
   events, file formats, library defaults.
