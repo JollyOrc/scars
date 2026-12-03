@@ -44,5 +44,18 @@ no test and the gap is invisible until someone reads the spec again.
   one remains — the test was wrong, the code right.
 - Before marking a task done or opening a PR, run through the AC list one more
   time and confirm each criterion has a passing test.
+- A story is Done only when every part of every AC is delivered, or moved by
+  name into a later story's own ACs. A status line or note that defers a part
+  ("the registration comes with US-008 and US-015") is not a move: at the G1
+  of each named story, check that its ACs now carry that part, and at G5 of
+  the deferring story, list every deferred part with the AC that took it.
+  Testing the pure body of a feature does not test that it is wired in: the
+  entry point's call needs its own check (SCAR-031).
+  Example (2026-12-03, Obsidian2Typst US-006 AC-2b, #202): the warnings note
+  wrote `obsidian://obsidian2typst-goto` links from 0.1.0; the story was Done
+  with "the handler registration … come[s] with US-008 and US-015", neither
+  story named it, and the tested handler body was never registered. A click
+  on a warning line did nothing for six weeks; found by the code review
+  (WP-6), fixed in 0.19.1 (#203).
 - Consider a lightweight table in the PR description: AC → test name → pass/fail.
   This takes two minutes and makes gaps immediately visible to a reviewer.
