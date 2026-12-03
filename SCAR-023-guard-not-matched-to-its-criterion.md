@@ -280,5 +280,12 @@ more blocks the next correct change.
   worker the compiler started, including the word-gap scan's own worker, so
   23 tests were red for the wrong reason; counting the workers that received
   an `init` (the compile workers) made them check their criterion.
+- A sweep over generated cases asserts its invariant on every case it
+  visits, not only the first case it uses. Example (2026-12-03,
+  Obsidian2Typst US-047 amendment #211): the G2 sweeps of #208–#210 took the
+  first run-on case of each sweep and asserted `need < min` only there, so a
+  spread-landscape that ran on although a scale ≥ `minScale` fit (the layout
+  estimate vs the drawn free space) passed; the amendment's sweeps assert it
+  on every run-on case (SCAR-021).
 - Applies next to: text checks over source files, guards over generated
-  output, wiring tests, fakes of a framework.
+  output, wiring tests, fakes of a framework, sweeps over generated cases.

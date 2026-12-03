@@ -41,5 +41,11 @@ acceptance criteria were written.
   Obsidian2Typst #207): the export moved from `compile` to a compile
   session; a spreads test wrapped `compile` only, the session came along
   unwrapped, and 4 tests failed with "no PDF was written".
+- A test that pins generated text verbatim is a user of that text: list it
+  wherever the text is named, and change it with the text. Example
+  (2026-12-03, Obsidian2Typst US-047 #208): the ticket for the fit warnings
+  wrongly listed the US-028 AC-17 line test as unchanged although it pins the
+  warning text verbatim; found at the code step and amended there.
 - Applies next to: fixtures, test vaults, settings files, file formats,
-  libraries, APIs and any component that is swapped for another.
+  libraries, APIs and any component that is swapped for another, generated
+  texts that tests pin verbatim.
