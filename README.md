@@ -19,6 +19,16 @@ style, agent rules 1 to 15); each project's `CLAUDE.md` imports it with
 again at which gate is the shared table [`GATES.md`](GATES.md); a new SCAR
 adds its row there in the same commit.
 
+## Shared tools
+
+`tools/` holds code that more than one plugin runs, as one master:
+`release-checks.mjs` (the release-readiness check of Game Card Creator and
+Obsidian2Typst, 2026-12-03). A plugin does not import it from its `scars/`
+submodule — its release build runs in a clone without submodules — but keeps
+a byte-identical copy in `build/shared/`. Change the master here, copy it
+into every plugin that uses it and run that plugin's tests; the maintainer's
+environment check compares the copies with the master.
+
 ## Adding or changing a SCAR
 
 - Edit here, in this repository, never inside a project's `scars/` folder.
