@@ -274,5 +274,11 @@ more blocks the next correct change.
   insertion into an HTML comment goes through the escaping function" found 4
   insertions or paired a lone `'<!--'` with a distant `-->`; the TypeScript
   parser found all 12.
+- A count in a test says what kind of thing it counts, and counts by a
+  property of that kind, not by "everything the factory made". Example
+  (2026-12-03, Obsidian2Typst #207): "one worker per export" counted every
+  worker the compiler started, including the word-gap scan's own worker, so
+  23 tests were red for the wrong reason; counting the workers that received
+  an `init` (the compile workers) made them check their criterion.
 - Applies next to: text checks over source files, guards over generated
   output, wiring tests, fakes of a framework.

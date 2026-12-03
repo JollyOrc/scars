@@ -73,3 +73,9 @@ during spec writing.
   TICKET-095): the fix of the image look wrapped the helper's output in a
   block; the look was measured 71 of 71, but the floats the same helper
   places stopped floating, found only when M18 was prepared (TICKET-096).
+- Every wait on an outside event (a worker's answer, a file, a dialog) lists
+  every way the wait can end — the answer, an error, a crash, a cancel, an
+  explicit end, an unload — and settles on each of them; a test covers each
+  ending. Example (2026-12-03, Obsidian2Typst #206): the new compile session's
+  `end()` terminated the worker but left a compile that was still waiting
+  unanswered for ever (rule 8: never a hang); found at G4, guard test added.

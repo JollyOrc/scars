@@ -33,5 +33,13 @@ acceptance criteria were written.
   — and for each what it asserts or assumes (numbers, names, shapes, places).
 - Each assumption becomes an acceptance criterion of the replacement, or is
   named as one that the replacement drops, with the user that must change.
+- The users of a replaced path include test spies and wrappers: a test that
+  wraps one method of a real object and copies the rest
+  (`{...real, compile: spy}`) is bypassed by any new method the object gains. When a new
+  path is added beside an old one, search the tests for wrappers of that
+  object and let each watch the new path too. Example (2026-12-03,
+  Obsidian2Typst #207): the export moved from `compile` to a compile
+  session; a spreads test wrapped `compile` only, the session came along
+  unwrapped, and 4 tests failed with "no PDF was written".
 - Applies next to: fixtures, test vaults, settings files, file formats,
   libraries, APIs and any component that is swapped for another.

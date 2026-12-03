@@ -88,5 +88,10 @@ indistinguishable from a current one.
   section with a problem, the step typed a card width of 10; the commit refuses
   it and keeps 62, so the problem never existed; the step needed a hand-edited
   settings file instead.
+- A check that compares two runs gives the second run its own output and
+  says where it goes, because applications remember the last folder. Example
+  (2026-12-03, Obsidian2Typst M38): the export dialog offered the first
+  run's folder again; the second export replaced the first, and the time
+  and the equality of the two outputs could no longer be read.
 - Applies next to: every manual check (M1, M2, M3, later ones), release
   candidates, builds sent to other testers.

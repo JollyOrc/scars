@@ -49,6 +49,13 @@ measurement of the chosen approach.
   Example (2026-10-31, release 1.10.0): the first tag needed three runs —
   shallow clone, Node 20 without type stripping plus coloured tool output,
   and a read-only token — each found only by the run itself.
+- What is to be measured in the user's environment needs something the
+  tester or the developer can observe there: a step counter, a log line,
+  file times. A silent recovery path (a retry after a crash) is measurable
+  only if it leaves a trace. Example (2026-12-03, Obsidian2Typst 0.20.0): a
+  worker panic is retried silently in a new worker; the book export in
+  Obsidian was timed from file times, but whether and when a panic happened
+  could not be seen.
 - Applies next to: freezes and hangs, timing and rendering in the live
   application, platform-specific file handling, anything a container or a
   headless run cannot show.
