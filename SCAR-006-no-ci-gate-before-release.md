@@ -69,3 +69,11 @@ unpushed commit amended.
   before a commit. Example (2026-11-23, roa-character-sheets US-003 #22): a
   debug print was removed with a one-line pattern after formatting; one loop
   survived in the core and printed during a build.
+- A gate's verdict covers the files as they were when it ran. The record of
+  a step (a ledger entry, a state note, the AC-to-test map) is usually
+  written last, after the gate; when a test reads that file, run that test
+  again after writing it, before the step is reported. Example (2026-12-02
+  and twice on 2026-12-03, Obsidian2Typst): ledger entries written after the
+  gate had headings in a form the state-directory test refuses (`G0–G4`, a
+  gate range, where one gate is required); the first two were found by the
+  next gate, the third by running the test right after writing the entry.
