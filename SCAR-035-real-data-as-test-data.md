@@ -50,5 +50,14 @@ part of the build.
   `skill-details` taken from the author's own vault. The publish script
   passed; a grep against the private folder names found it before the
   publish, and it was renamed everywhere.
+- A name copied from another project's spec or examples, or read from a
+  measurement of the real data, is real data too, even when the other project
+  published it. Run the project's private-word check right after writing a
+  doc, story, manual check or test, not only in the full gate, and invent the
+  name before the first draft. Example (2026-12-04, Obsidian2Typst US-050):
+  the story and tests first took an example note name from the Vault
+  Compiler's published story, a word of the private book; later the manual
+  check named the book's six fixed links by their headings. The private-word
+  guard caught both before a commit; both were renamed.
 - Applies next to: any project tested against a user's own documents, mail,
   photos, databases or logs.

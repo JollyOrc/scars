@@ -46,6 +46,13 @@ acceptance criteria were written.
   (2026-12-03, Obsidian2Typst US-047 #208): the ticket for the fit warnings
   wrongly listed the US-028 AC-17 line test as unchanged although it pins the
   warning text verbatim; found at the code step and amended there.
+- When a rule behind a warning changes, its users are the tests of the
+  warning *and* of the data that drives it: search for the warning code and
+  for the field it is computed from (e.g. `skippedFrom` behind
+  `HEADING_LEVEL_SKIPPED`). Example (2026-12-04, Obsidian2Typst US-050 #219):
+  the reader list was grepped for the warning code only; an index test that
+  asserted the field for a heading after a quote was found red at the code
+  step and changed there.
 - Applies next to: fixtures, test vaults, settings files, file formats,
   libraries, APIs and any component that is swapped for another, generated
   texts that tests pin verbatim.
