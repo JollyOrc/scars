@@ -92,6 +92,13 @@ the restore is wrong, every later mutant tests something else, and the report
   empty note left by the manual check went into a commit through
   `git add -A`; the publish copy showed them, and they were taken out before
   the push.
+- One `git add` with a path that no longer exists (a file already removed
+  with `git rm`) stages nothing at all, and a commit run after it holds only
+  what was staged before. Run `git add` on its own, check its exit code, and
+  read `git show --stat HEAD` after every release commit, before the tag.
+  Example (2026-12-08, Obsidian2Typst 0.27.0 and Vault Compiler 0.29.0): both
+  release commits held only the deleted draft of the release notes;
+  `git show --stat` showed it and both were amended before the push.
 - Before a tool writes a file meant to be new (a test file, a fixture, a
   generated note), check that its path is free (`test -e`, or a tool that
   refuses to overwrite) and pick another name if it is not. A name that fits
