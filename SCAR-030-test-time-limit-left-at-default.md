@@ -40,5 +40,14 @@ that failed, not to the kind of work that made them slow (SCAR-017).
 - When a limit is raised, the tests are searched for the same kind of work
   (the same helper, the same input file, the same tool) and each one gets
   its limit in the same change.
+- The same holds for a speed check written into the test itself (an
+  `expect(elapsed).toBeLessThan(…)`), and for a gate that runs the suites
+  of several repositories or parts at once: the load is then higher than
+  the load the budget was measured under. Such a gate either runs the
+  suites that hold time budgets alone, or names a budget failure with the
+  load it ran under and reruns that suite alone before calling it a
+  failure. Example (2026-12-10, RPG Publisher #2): Obsidian2Typst's
+  `US-024 AC-6: Book.md exports with zero compile errors in 30 s` took 63 s
+  while ten suites ran at once. Run alone, all 783 tests passed.
 - Applies next to: integration tests with the compiler, build and packaging
   tests, tests over the sample vault, mutation runs that time the suite.
