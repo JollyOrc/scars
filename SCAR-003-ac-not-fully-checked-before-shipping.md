@@ -59,3 +59,10 @@ no test and the gap is invisible until someone reads the spec again.
   (WP-6), fixed in 0.19.1 (#203).
 - Consider a lightweight table in the PR description: AC → test name → pass/fail.
   This takes two minutes and makes gaps immediately visible to a reviewer.
+- Every prediction or measurement a gate produces (a page count, a
+  layout run, a list of warnings) is read against every acceptance
+  criterion before the report says the criterion holds, not only against
+  the one it was made for. Example (2026-12-08, Obsidian2Typst 0.27.2): the
+  G5 prediction for a book run already showed a leftover page break, an
+  empty page, but it was not read against the criteria, and the report said
+  "no empty page".

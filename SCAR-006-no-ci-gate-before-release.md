@@ -77,3 +77,7 @@ unpushed commit amended.
   gate had headings in a form the state-directory test refuses (`G0–G4`, a
   gate range, where one gate is required); the first two were found by the
   next gate, the third by running the test right after writing the entry.
+- Run the full lint, prettier included, before every ticket commit, not
+  only at the release gate. Example (2026-12-04, Obsidian2Typst US-048): a
+  ticket commit held five files that prettier would change; only the
+  release gate found them.

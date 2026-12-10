@@ -77,5 +77,11 @@ one path that shows nothing proves nothing about the others.
   resolver, so the core ran its fallback search over all files; in Obsidian
   the core took 0.41 s and a whole run 1.0 to 1.2 s. Both decisions were put
   to the owner again and both features were dropped.
+- Performance work starts from the time of the user's real run; a
+  synthetic benchmark may explain that time, not replace it. If the real
+  run is already short, the work is not offered. Example (2026-12-03, Vault
+  Compiler plugin review PR-60): an index was proposed from a synthetic
+  benchmark (2.4 s compile) while the user's own compile feels like less
+  than a second; it was not worth building.
 - Applies next to: compiler and renderer APIs with several entry points,
   limits and counts offered as choices, performance and size findings.

@@ -93,5 +93,10 @@ indistinguishable from a current one.
   (2026-12-03, Obsidian2Typst M38): the export dialog offered the first
   run's folder again; the second export replaced the first, and the time
   and the equality of the two outputs could no longer be read.
+- A manual check that depends on a preset or a setting names it in its
+  steps (which export preset, which value), so that the tester and the
+  developer run the same one. Example (2026-12-06, Obsidian2Typst M44): the
+  description depended on the export preset but named none, and the results
+  differed between two presets.
 - Applies next to: every manual check (M1, M2, M3, later ones), release
   candidates, builds sent to other testers.

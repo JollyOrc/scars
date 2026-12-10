@@ -45,5 +45,9 @@ against the reader.
   written `[#metadata(x) <kp>]` put a space (about 1 mm) into every measured
   item; the gaps and "before" counts offered to the user and written into
   the story were too high, found only when the code's own fact disagreed.
+- A data or config file that ships is loaded by a test (through the
+  reader the product uses) before its first real use. Example (2026-12-09,
+  a companion tool): a shipped TOML data file with a non-ASCII bare key
+  failed on its first real use; no test had loaded the shipped file.
 - Applies next to: PDF, YAML, CSS and source-text readers in tests, log
   parsers, any helper that turns output into data for an assertion.

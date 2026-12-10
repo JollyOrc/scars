@@ -233,6 +233,11 @@ the restore is wrong, every later mutant tests something else, and the report
   roa-character-sheets US-002 #8): a mutant was counted "killed" because a
   still-red test file of a later ticket ran beside it; run with its own test
   file only, it survived, and a test was added.
+- Before a release commit, `git status` shows only the release prep. An
+  earlier unpushed commit or other staged work in the same tree ends up in
+  the release. Example (2026-12-04, Obsidian2Typst US-048): a staged release
+  prep and an unpushed ticket commit sat in one tree when the release commit
+  was due.
 - Applies next to: every mutation run, every scripted refactor, probe setups
   that write into the project, install scripts, manual-check fixtures,
   commits and publishes after a manual check, new files written by a tool.

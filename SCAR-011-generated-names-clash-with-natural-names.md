@@ -36,5 +36,10 @@ names and the natural ones.
   document and over the real file.
 - Keep a guard test that shows the failure the invariant prevents, measured with
   the real consumer, so it is clear why the rule exists.
+- Before a ticket ID is chosen, search the issue list for it, closed
+  issues included (`gh issue list --search "T-9.1 in:title" --state all`);
+  an ID is a generated name too. Example (2026-12-08, Vault Compiler): the
+  ticket was named T-9.1-F, then C, which issue #115 already held, then D;
+  none of the three was searched for.
 - Applies next to: copied asset file names (US-003), footnote keys (US-005),
   figure labels, anything derived from a note name.
