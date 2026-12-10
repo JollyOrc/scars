@@ -98,5 +98,14 @@ indistinguishable from a current one.
   developer run the same one. Example (2026-12-06, Obsidian2Typst M44): the
   description depended on the export preset but named none, and the results
   differed between two presets.
+- Every value the developer places in the check's environment that is not
+  the default (test settings, imported data, a switch turned on to give an
+  import something to carry) is walked through every step, and its effect is
+  written into the steps as an expected result. Example (2026-12-10, RPG
+  Publisher M1): strict mode, switched on only so the settings import had a
+  non-default value to carry, stopped the book export at step 4 because the
+  sample note has warnings; the steps did not say so, and the tester had to
+  find and switch it off. The corrected step expects the stop and uses it as
+  proof that the imported setting is in force.
 - Applies next to: every manual check (M1, M2, M3, later ones), release
   candidates, builds sent to other testers.
