@@ -53,6 +53,21 @@ acceptance criteria were written.
   the reader list was grepped for the warning code only; an index test that
   asserted the field for a heading after a quote was found red at the code
   step and changed there.
+- Old code that gains a new entry beside its old ones has users that read
+  its *source as text*: tests that find a function by its signature line,
+  check every literal against a string table, check the order of calls in
+  a file, or cap a file's length. Before editing such a file, search the
+  tests for its file name and read each text check; fit the change to the
+  check (signature on one line, text into the table, new methods after the
+  ones the check looks for, pure code where the check does not scan), never
+  the check to the change. A changed return type is the same: search for
+  tests that compare the result whole. Example (2026-12-10, RPG Publisher
+  #6): publish entries added to the three merged parts broke four text
+  checks at the first gate (a `compileVault` body moved out of its
+  signature's reach, two reason texts outside the string tables, a new
+  `exportStarted` call ahead of the one checked) and one more later (a
+  Typst literal in Book's plugin folder); a result field for Book's export
+  was dropped before the gate because 64 tests compare that result whole.
 - Applies next to: fixtures, test vaults, settings files, file formats,
   libraries, APIs and any component that is swapped for another, generated
-  texts that tests pin verbatim.
+  texts that tests pin verbatim, source files that tests read as text.

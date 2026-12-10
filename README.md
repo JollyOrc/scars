@@ -77,7 +77,7 @@ Each SCAR covers:
 | [SCAR-024](SCAR-024-dependency-behaviour-stated-not-measured.md) | A story states what a dependency does without measuring it | Requirements / Integration | Medium | all three |
 | [SCAR-025](SCAR-025-rendered-output-inspected-too-small.md) | Rendered output is inspected too small to see its defects | Verification | Low | all three |
 | [SCAR-026](SCAR-026-pattern-match-taken-for-instance.md) | A pattern match is taken for an instance of the class it is meant to find | Requirements / Verification | Medium | Obsidian2Typst, webpage-export |
-| [SCAR-027](SCAR-027-replacement-specified-from-the-replaced-thing.md) | A replacement is specified from the thing it replaces, not from what its users rely on | Requirements | Medium | Obsidian2Typst, webpage-export |
+| [SCAR-027](SCAR-027-replacement-specified-from-the-replaced-thing.md) | A replacement is specified from the thing it replaces, not from what its users rely on | Requirements | Medium | Obsidian2Typst, webpage-export, RPG Publisher |
 | [SCAR-028](SCAR-028-test-reader-trusted-unchecked.md) | A test reader is trusted without a check of its own | Verification / Test tooling | Medium | Obsidian2Typst, webpage-export |
 | [SCAR-029](SCAR-029-human-steps-buried-in-one-file.md) | Procedures a human runs are kept as sections of one large file | Process / Documentation | Low | Obsidian2Typst, webpage-export |
 | [SCAR-030](SCAR-030-test-time-limit-left-at-default.md) | A test's time limit is left at the default for heavy work | Verification / Test tooling | Low | Obsidian2Typst, webpage-export |
