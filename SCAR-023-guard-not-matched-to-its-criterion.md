@@ -287,5 +287,14 @@ more blocks the next correct change.
   spread-landscape that ran on although a scale ≥ `minScale` fit (the layout
   estimate vs the drawn free space) passed; the amendment's sweeps assert it
   on every run-on case (SCAR-021).
+- A ticket that changes generated output searches the tests for the old
+  form before it is written: a throwaway prototype of the change is run
+  through the whole suite, so that output hashes, goldens and fixture-link
+  checks pinning the old form are found and listed in the ticket. A search
+  by the changed function's name does not find them. Example (2026-12-10,
+  Vault Compiler #161): the ticket said its guard search found only the new
+  tests; five more (output hashes of two fixture books, a fixture link list,
+  a details block, a line check) pinned the old anchor and went red at the
+  code.
 - Applies next to: text checks over source files, guards over generated
   output, wiring tests, fakes of a framework, sweeps over generated cases.
