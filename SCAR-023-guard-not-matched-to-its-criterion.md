@@ -296,5 +296,13 @@ more blocks the next correct change.
   tests; five more (output hashes of two fixture books, a fixture link list,
   a details block, a line check) pinned the old anchor and went red at the
   code.
+- A lint rule that passes is not its criterion met. After a lint fix,
+  above all one made by a delegated agent, read the diff for disguised
+  forms that satisfy the rule's pattern and not its purpose: strings built
+  from pieces, casts, renamed constants, `eslint-disable` comments. Example
+  (2026-12-11, RPG Publisher #10): an agent passed Obsidian's "no hard-coded
+  config folder" rule with `['', 'obsidian'].join('.')` as a fallback; the
+  diff review found it, and the config folder became a required input read
+  from `Vault#configDir`.
 - Applies next to: text checks over source files, guards over generated
   output, wiring tests, fakes of a framework, sweeps over generated cases.

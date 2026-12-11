@@ -56,6 +56,14 @@ measurement of the chosen approach.
   worker panic is retried silently in a new worker; the book export in
   Obsidian was timed from file times, but whether and when a panic happened
   could not be seen.
+- A manual check that looks at the console asks for warnings as well as
+  errors from its first run, and says what a quiet console looks like.
+  Example (2026-12-11, RPG Publisher M4): the step asked only for the
+  plugin's own lines and for red lines; a library warning from the Typst
+  workers ("using deprecated parameters for the initialization function")
+  ran only in a real worker and was found because the owner read the
+  yellow lines. The fix got a test that runs the real worker core and fails
+  on the warning.
 - Applies next to: freezes and hangs, timing and rendering in the live
   application, platform-specific file handling, anything a container or a
   headless run cannot show.
