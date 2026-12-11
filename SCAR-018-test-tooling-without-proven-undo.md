@@ -99,6 +99,11 @@ the restore is wrong, every later mutant tests something else, and the report
   Example (2026-12-08, Obsidian2Typst 0.27.0 and Vault Compiler 0.29.0): both
   release commits held only the deleted draft of the release notes;
   `git show --stat` showed it and both were amended before the push.
+  Recurrence (2026-12-11, RPG Publisher #7): `git add` (a moved path) and
+  `git commit` ran as separate commands in one call; the add failed, the
+  commit still ran and held only the moves (6fc16b7), and the content
+  followed in a second commit (31c0234). Chain the two with `&&`, so a failed
+  add stops the commit.
 - Before a tool writes a file meant to be new (a test file, a fixture, a
   generated note), check that its path is free (`test -e`, or a tool that
   refuses to overwrite) and pick another name if it is not. A name that fits

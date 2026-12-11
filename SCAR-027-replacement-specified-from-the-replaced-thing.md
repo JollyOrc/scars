@@ -68,6 +68,14 @@ acceptance criteria were written.
   `exportStarted` call ahead of the one checked) and one more later (a
   Typst literal in Book's plugin folder); a result field for Book's export
   was dropped before the gate because 64 tests compare that result whole.
+- The users of a public API include the user's own scripts and notes, not
+  only other plugins: before an API is dropped, renamed or moved, search the
+  user's vault for `.js` files and code blocks (`dataviewjs`, `js`) that call
+  it, and let each one be a user in the list above. Example (2026-12-10,
+  RPG Publisher #7): US-001 AC-8 dropped Book's public API because "no other
+  plugin uses it"; three Dataview views in the owner's vault call it. Found
+  at the ticket's gate; the API was kept under the merged plugin's id, and
+  manual check M3 ran a view like the owner's against it.
 - Applies next to: fixtures, test vaults, settings files, file formats,
   libraries, APIs and any component that is swapped for another, generated
   texts that tests pin verbatim, source files that tests read as text.
