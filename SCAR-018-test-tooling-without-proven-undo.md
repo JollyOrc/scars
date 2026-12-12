@@ -183,9 +183,17 @@ the restore is wrong, every later mutant tests something else, and the report
   nothing; the mutation script (Python) then crashed on its first restore and left mutant M2 in `entry.ts`. Found
   from the traceback; the file was restored by hand, its whole diff read against the intended change, and the round
   repeated. The rule above was known and not applied: the script started without the file-count check.
+  Second recurrence (2026-12-11, RPG Publisher US-008 #23): `cp $F` in zsh copied nothing, four mutants stayed in
+  the sources, stacked; found from the `cp` errors in the same output, reversed by hand, the diff read line by line.
+  The next round (#24) ran as a Python script that stops when a backup's checksum differs from its source and
+  checks the checksum after every restore — six mutants, each restore proven.
 - A mutation script restores each mutant in a `finally` block (or a trap), so a crash between the change and the
   restore never leaves the mutant in the tree; after a crash, `git diff` of the touched files is read against the
   intended change before anything else runs. Example: the recurrence above.
+- The restore is proven after **each** mutant (the file's checksum equals the one taken before the change),
+  not once at the end of the run, and the script stops at the first backup or restore that does not verify.
+  A check at the end finds stacked mutants only after they have run together. Example: the second recurrence
+  above.
 - For a manual check in a small fixture (a scratch vault of a few hundred
   MB), the backup is a full copy of the fixture, proven against the checksum
   list, rather than a list of the files the checked actions write: the undo

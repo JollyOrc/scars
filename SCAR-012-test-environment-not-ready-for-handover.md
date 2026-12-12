@@ -60,6 +60,12 @@ indistinguishable from a current one.
   does not give (it is card order), and M05 step 3 expected the file name `Reed Sweep cards`
   where AC-6 names a single chosen note `Cards`; both were found by reading the author's run
   against the rule, and both checks were corrected, not the code.
+  Recurrence (2026-12-12, RPG Publisher M5): the step "the export report shows no warning"
+  was written from the example's test (which did not collect the notes found after the
+  compile), and the list of expected vault changes left out the export's warnings note at the
+  vault root (the manual's own list of written files names it). Found at the checksum compare
+  after the run. The list of expected changes is copied from the manual's list of what each
+  command writes, not from memory.
 - Before a manual check that depends on settings, read those settings
   where the check runs and compare them with what the check assumes; read
   them again before every run, because a setting can change between runs.

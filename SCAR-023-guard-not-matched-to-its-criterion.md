@@ -304,5 +304,14 @@ more blocks the next correct change.
   config folder" rule with `['', 'obsidian'].join('.')` as a fallback; the
   diff review found it, and the config folder became a required input read
   from `Vault#configDir`.
+- A test that claims an output has no warnings collects **every** warning
+  the user's command reports, including those it finds after the compile
+  (layout notes, size checks), read from the command's own list of
+  reporters, not from the helper the test happens to call. Example
+  (2026-12-12, RPG Publisher US-008 AC-11): the manual's example passed "0
+  warnings" through convert and compile, while the real export added
+  `ENTRY_AUTO` from its layout facts; found in M5. The test now runs the
+  export's after-compile reporters over the same facts (red on the old
+  example, green after it named its layout).
 - Applies next to: text checks over source files, guards over generated
   output, wiring tests, fakes of a framework, sweeps over generated cases.
