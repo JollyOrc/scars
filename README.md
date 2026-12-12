@@ -1,8 +1,10 @@
 # SCARs — Situation, Cause, Action, Resolution
 
 This repository holds the **SCAR documents** shared by four projects:
-Obsidian2Typst, the Obsidian Vault Compiler, obsidian-webpage-export and
-Game Card Creator (since 2026-11-11). A
+RPG Publisher, obsidian-webpage-export, roa-character-sheets and
+plugin-workbench. Obsidian2Typst, the Obsidian Vault Compiler and Game Card
+Creator, where most of the SCARs come from, were merged into RPG Publisher
+and archived on 2026-12-12; their `scars/` pointers are no longer updated. A
 SCAR is a post-incident writeup for something that went wrong during
 development. Each one is written to be project-independent: the lesson should
 apply to any software project, not just the one where it happened.
@@ -23,7 +25,7 @@ adds its row there in the same commit.
 
 `tools/` holds code that more than one plugin runs, as one master:
 `release-checks.mjs` (the release-readiness check of Game Card Creator and
-Obsidian2Typst, 2026-12-03). A plugin does not import it from its `scars/`
+Obsidian2Typst, 2026-12-03; both archived 2026-12-12). A plugin does not import it from its `scars/`
 submodule — its release build runs in a clone without submodules — but keeps
 a byte-identical copy in `build/shared/`. Change the master here, copy it
 into every plugin that uses it and run that plugin's tests; the maintainer's
