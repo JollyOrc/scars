@@ -76,6 +76,15 @@ acceptance criteria were written.
   plugin uses it"; three Dataview views in the owner's vault call it. Found
   at the ticket's gate; the API was kept under the merged plugin's id, and
   manual check M3 ran a view like the owner's against it.
+- The users of an artefact include the guards set on it, not only the code
+  that calls it: size limits written into an earlier story, tests that pin a
+  library's exact output, release checks. Before the replacement is
+  specified, search the stories and tests for the artefact's name and size
+  and let each guard be a user. Example (2026-12-12, RPG Publisher US-009):
+  the switch from `node:zlib` to fflate missed US-002's size limit on
+  `main.js` and the codec test that pinned `node:zlib`'s bytes; both were
+  amended in the ticket on the owner's word (the test to its criterion,
+  "standard gzip").
 - Applies next to: fixtures, test vaults, settings files, file formats,
   libraries, APIs and any component that is swapped for another, generated
   texts that tests pin verbatim, source files that tests read as text.

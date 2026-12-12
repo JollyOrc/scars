@@ -64,6 +64,14 @@ measurement of the chosen approach.
   ran only in a real worker and was found because the owner read the
   yellow lines. The fix got a test that runs the real worker core and fails
   on the warning.
+- Before the first run in CI, the full gate runs in a container of the
+  CI's operating system, every step to the end, not stopping at the first
+  red. A difference that shows only on the other OS then costs one local
+  pass, not one CI run each. Example (2026-12-12, RPG Publisher US-009
+  #27): the workflow's first dry run went red at one Linux difference (the
+  date format `unzip -l` prints); one full pass in a Linux container then
+  found a second (the sample-vault generator's compressed bytes), both
+  fixed before the next run.
 - Applies next to: freezes and hangs, timing and rendering in the live
   application, platform-specific file handling, anything a container or a
   headless run cannot show.

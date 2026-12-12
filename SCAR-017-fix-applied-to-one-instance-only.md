@@ -99,6 +99,13 @@ step in the fix asked "where else does this exist?".
   in the run that meant "not a skill, so a spell" would have made spell cards
   from creature notes; both were found when the code of the ticket ran, not
   when its tests were written.
+- A determinism fix of one call to a library is followed by a search for
+  every use of that library in the repository, test generators, fixtures
+  and build scripts included, not only the shipped code. Example
+  (2026-12-12, RPG Publisher US-009 #25): the embedded texts moved from
+  `node:zlib` gzip to fflate, but Book's sample-vault generator kept
+  `node:zlib` deflate, whose bytes differ between macOS and Linux; found
+  only when the full gate ran in a Linux container.
 - Applies next to: every defect found in M-checks (stale screens SCAR-016,
   confirmations SCAR-014, Enter key SCAR-013, validation, number formats), and to
   every refactor that copies a block between rows.
