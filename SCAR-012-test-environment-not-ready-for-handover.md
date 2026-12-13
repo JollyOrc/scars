@@ -66,9 +66,20 @@ indistinguishable from a current one.
   vault root (the manual's own list of written files names it). Found at the checksum compare
   after the run. The list of expected changes is copied from the manual's list of what each
   command writes, not from memory.
+- Before writing a manual check, read the acceptance criteria for the story
+  that governs each expected behaviour. A cross-feature check may exercise
+  rules from several stories. Example (2026-12-12, RPG Publisher M6): the
+  pop-out check expected a redraw after editing a note, but the Book preview
+  contract requires an explicit refresh.
 - Before a manual check that depends on settings, read those settings
   where the check runs and compare them with what the check assumes; read
   them again before every run, because a setting can change between runs.
+  Prepare any required non-default setting in the test environment before
+  handover. Quit the app first if it can overwrite the setting on exit.
+  Ask the tester to verify the starting value in step one and stop if it
+  differs. Example (2026-12-10, Vault Compiler M49): the first run used the
+  default because the requested setting change had not taken effect. The
+  rerun passed with the setting prepared beforehand.
   A check that runs several times into one output folder says that the
   tester waits for the developer's go after each run, so that each result
   is copied away before the next one replaces it. Example (2026-11-11,
@@ -81,6 +92,9 @@ indistinguishable from a current one.
   control the step names, is it there, and are the files the step needs
   prepared? A step that names a control that does not exist, or that is
   unprepared and "may be skipped if easier", is a step that was not checked.
+  Walk the step in the same window or view the tester will use. Example
+  (2026-12-12, RPG Publisher M6): a pop-out window has no ribbon, so the
+  ribbon command in the check could only be run from the main window.
   Example (2026-11-16, Obsidian2Typst M30, step 7): the step said "in the
   settings tab set the band's font size through the preset"; the size is a
   field of the preset note, not a control of the tab, and nothing was
