@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A lint baseline was measured by running the linter over the source folder.
 The folder also held the output of the build (a generated, git-ignored
@@ -18,14 +18,18 @@ In obsidian-webpage-export: US-001, G0 and G2 (2026-10-30). `eslint src` include
 `src/frontend/dist/index.txt.js`; re-measured with the build output ignored
 and with it moved away: 478 both times.
 
-## Root cause
+## The Trap
 
 The measurement took the folder as the unit, not the files the count is
 about. Generated files live inside source folders in many projects (`dist`,
 caches, compiled assets), and git-ignore keeps them out of version control
 but not out of tools that walk the file system.
 
-## Prevention
+## The Circuit Breaker
+
+`!Bound-the-Count` — if a directory count includes or may include generated or third-party files, withhold the number until the file population is defined and checked.
+
+## The Permanent Reflex
 
 - State what a count is over (which files, which are excluded and why)
   together with the number, and exclude generated and third-party files by

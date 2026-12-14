@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The example vault used for development and manual checks was a copy of the
 author's real working vault: a book in progress, its title, names of people
@@ -17,7 +17,7 @@ vault. When the code was published, a script had to replace names in every
 file and stop on a list of forbidden words. When the vault was finally
 removed (2026-10-30), the build broke because the manifest lived inside it.
 
-## Root cause
+## The Trap
 
 No rule separated "data we measure on" from "data we keep". The real vault
 was both the place where problems were found and the fixture that
@@ -25,7 +25,11 @@ specifications, tests and tooling pointed at, so copying from it never felt
 like a decision. Build files reached into the data folder, which made it
 part of the build.
 
-## Prevention
+## The Circuit Breaker
+
+`!Use-Synthetic-Data` — if real user material is about to become a development fixture, example or build input, stop the copy and construct a synthetic case with the same relevant shape.
+
+## The Permanent Reflex
 
 - Development, test and example data is synthetic from the start. Real data
   may be measured (counts, sizes, shapes, timings), and only the measurement

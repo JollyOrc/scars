@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The preset screen's Duplicate, Rename and Delete were wired inline in
 `main.ts` (`openDetails`): the refusal notice, the rename that keeps the
@@ -19,14 +19,18 @@ loses its active status on rename, a silent duplicate refusal. Moved into
 were caught; one more line (handing `resolve` to the dialog) needed a text
 check.
 
-## Root cause
+## The Trap
 
 The architecture rule "side effects only in `src/plugin`" was read as "the
 plugin shell may hold any code". Glue that only hands Obsidian objects over
 was mixed with decisions (which preset becomes active, what a cancel
 returns), and the decisions inherited the shell's untestability.
 
-## Prevention
+## The Circuit Breaker
+
+`!Move-the-Decision` — if an entry point is about to select a result or decide the order of work among host objects, stop adding policy to the shell and put the decision in testable code.
+
+## The Permanent Reflex
 
 - The entry point (`main.ts`, a view's constructor) only builds Obsidian
   objects and hands them to functions; every decision (a condition, a

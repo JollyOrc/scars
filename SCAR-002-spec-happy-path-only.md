@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A user story described the expected behaviour for the simplest, most obvious
 case (a standalone top-level document) without considering what happens when
@@ -17,14 +17,18 @@ That's correct at the document root. When the same file is embedded inside
 an already-headed section the injected heading must be `parentDepth + 1`, not
 always `h1`. The nested case wasn't mentioned and so wasn't implemented.
 
-## Root cause
+## The Trap
 
 The spec author was thinking about the feature in isolation and wrote the AC
 from the user's mental model of the simplest case. The feature composes with
 other features (nesting, embedding), and those compositions were not explored
 during spec writing.
 
-## Prevention
+## The Circuit Breaker
+
+`!Compose-First` — if a structural criterion only covers the feature at top level, hold the specification for an exact composed example.
+
+## The Permanent Reflex
 
 - For any feature that touches structure (headings, depth, nesting, ordering),
   write at least one AC for a non-trivial composed case: "what happens when

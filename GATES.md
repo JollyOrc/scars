@@ -16,7 +16,7 @@ found generalises into a SCAR, and assigns a new SCAR's gates here.
 The Basis column says where an assignment came from: `both` (the two former
 tables agreed), `Obsidian2Typst` or `webpage-export` (only that table had
 it; the union was taken, as nothing contradicted), or `confirmed 2026-11-10`
-(no table had it; derived from the SCAR's Prevention list and confirmed by
+(no table had it; derived from the SCAR's Permanent Reflex and confirmed by
 the user).
 
 A new SCAR adds its row here in the same commit.

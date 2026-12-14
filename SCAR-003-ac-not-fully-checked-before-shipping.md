@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 An acceptance criterion existed in the user story but was not implemented.
 The implementation covered the primary function and most ACs, then shipped.
@@ -19,14 +19,18 @@ In the Obsidian Vault Compiler: US-7.2 AC-10 required the heading tracker to ski
 injected titles. This was missed in v0.8.0. It was only discovered during the
 v0.10.0 session when the full test suite was audited.
 
-## Root cause
+## The Trap
 
 ACs are often read at the start of implementation to understand scope, then
 not revisited at the end. Developers naturally write tests for what they built,
 not for what they were asked to build — so a missed implementation produces
 no test and the gap is invisible until someone reads the spec again.
 
-## Prevention
+## The Circuit Breaker
+
+`!Trace-Every-AC` — if an acceptance criterion lacks a meaningful test or has unchecked assertions, stop the implementation or release gate at the relevant phase until the gap is checked.
+
+## The Permanent Reflex
 
 - Before writing any code, read the complete AC list and create a test stub
   (even a failing `todo` test) for **each criterion**. An unticked AC is

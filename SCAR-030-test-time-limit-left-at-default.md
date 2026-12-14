@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Tests that do seconds of work in their own body kept the test runner's
 default limit of 5 s. They passed when run alone and failed by their time
@@ -21,14 +21,18 @@ took 5018 ms against the 5000 ms default in the gate of TICKET-086; alone it
 passed in about 9 s for the file. It got a 60 s limit with the measured
 reason in a comment.
 
-## Root cause
+## The Trap
 
 The time a test needs was never measured or stated; the default limit was
 taken as fitting every test. A limit is a property of the work a test does
 and of the load it runs under, and the first fix was applied to the tests
 that failed, not to the kind of work that made them slow (SCAR-017).
 
-## Prevention
+## The Circuit Breaker
+
+`!Measure-the-Timeout` — if a heavy test relies on the runner default or an observed timeout is being treated as a product defect, pause that conclusion and measure runtime under the relevant load.
+
+## The Permanent Reflex
 
 - A test that does work of its own beyond a fraction of a second
   (converting a whole note, compressing, compiling, building, rendering)

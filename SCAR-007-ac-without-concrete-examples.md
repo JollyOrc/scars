@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A user story described behaviour qualitatively ("the heading appears at the
 correct depth") without providing a concrete example showing the exact expected
@@ -20,7 +20,7 @@ implementation guessed `parentDepth + 1`; the correct answer is `parentDepth`
 (no level consumed, because the pass-through file contributes no heading of its
 own).
 
-## Root cause
+## The Trap
 
 Writing qualitative ACs is faster and feels complete ("of course the depth will
 be right"). But "right" embeds an assumption that implementer and spec author
@@ -31,7 +31,11 @@ pass-through embed depends on the depth of its parent, which depends on the
 depth of *its* parent, and so on. Without a worked example the composition is
 impossible to reason about from the AC alone.
 
-## Prevention
+## The Circuit Breaker
+
+`!Work-One-Example` — if a numeric, positional or structural outcome depends on words such as “correct” without exact values, hold the criterion for worked input and output.
+
+## The Permanent Reflex
 
 - Any AC involving a numeric, positional, or structural outcome must include
   a **concrete before/after example** with exact values. "Correct level"

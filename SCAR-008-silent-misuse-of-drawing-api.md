@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A test harness passed a canvas **element** to a renderer that expects a 2D
 drawing **context**, and never set the canvas width and height. Nothing threw.
@@ -18,7 +18,7 @@ In Obsidian2Typst: spike S8 (TICKET-001) of the bundled Typst renderer. The
 fault was in the spike's own code; with the right context, a sized canvas, and
 a pixel check, page 3 drew in 53 ms and looked correct.
 
-## Root cause
+## The Trap
 
 - The call was written from the shape of the data ("a canvas goes here")
   instead of from the library's declared types or source. In JavaScript a
@@ -31,7 +31,11 @@ a pixel check, page 3 drew in 53 ms and looked correct.
 - The only success check was a human looking at the screen. A blank output
   carries no information about where the fault is.
 
-## Prevention
+## The Circuit Breaker
+
+`!Verify-the-Call` — if an unfamiliar API argument is inferred or a blank render is about to be blamed on the dependency, pause the integration claim and verify a minimal call.
+
+## The Permanent Reflex
 
 - Before calling an unfamiliar API, read its type definition or source for
   every option used. Do not infer argument types from the example in a

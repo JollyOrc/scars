@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The plugin bundled an npm package licensed AGPL-3.0-or-later with
 CC-BY-SA-4.0 parts into `main.js`, while the project is released under the
@@ -16,7 +16,7 @@ script was later changed to copy every archive, so each publish shipped them
 again. A licence check on 2026-10-30 found the bundled code by searching the
 archives for the upstream's copyright notice.
 
-## Root cause
+## The Trap
 
 The fix was scoped to "what the next build contains", not to "everything we
 distribute". Built archives were treated as history, like release notes,
@@ -24,7 +24,11 @@ although they are copies of the code that are handed out. No step listed the
 licence of what goes into a bundle when a dependency is added, so the
 conflict was only noticed late and by accident.
 
-## Prevention
+## The Circuit Breaker
+
+`!Trace-Shipped-Copies` — if a licence fix covers a new build while material already distributed may still contain the dependency, hold closure and identify every affected artefact for an authorised remedy.
+
+## The Permanent Reflex
 
 - Before a runtime dependency is added, record its licence (from the package
   registry, not from memory) and check it against the project licence. A

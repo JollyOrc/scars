@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 `Delete` on a preset in the settings tab moved the preset note to the trash
 at once. The row sits next to `Use`, `Duplicate` and `Rename`, so a misplaced
@@ -13,7 +13,7 @@ click removes a user's work. The user story specified where the note goes
 (Obsidian's trash setting) and which preset becomes active, which made the
 deletion look handled, but it did not specify that the user is asked first.
 
-## Root cause
+## The Trap
 
 Recoverability was treated as a substitute for confirmation. "It goes to the
 trash" and "the last preset is protected" are safety nets that depend on a
@@ -22,7 +22,11 @@ deletion) and that the user does not know about at the moment of the click.
 The acceptance criteria listed the consequences of the action but not the
 decision point before it.
 
-## Prevention
+## The Circuit Breaker
+
+`!Confirm-the-Action` — if a user-data deletion, overwrite or irreversible change would run without a separate confirmation, stop that path and require a named choice with cancellation as the default.
+
+## The Permanent Reflex
 
 - Every action that deletes, overwrites or irreversibly changes user data is
   specified with a confirmation step: a dialog that names the item, says what

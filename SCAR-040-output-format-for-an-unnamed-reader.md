@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The product writes one document with internal links. The story for those
 links specified their form as "slugs" (`#the-brawling-and-fortune-pools`,
@@ -25,7 +25,7 @@ In the Obsidian Vault Compiler: US-2.3 (slug anchors since the first releases), 
 2026-11-01 while deciding #83 and #85; replaced by Obsidian's own heading
 form, #99.
 
-## Root cause
+## The Trap
 
 A format was chosen by habit (the most common convention) instead of by the
 consumer, because the consumer was never named. Every test compared the
@@ -33,7 +33,11 @@ output with the rule that produced it, so none of them could tell that the
 rule was wrong for the reader. Tests that compare the output with the
 specification check consistency, not fitness.
 
-## Prevention
+## The Circuit Breaker
+
+`!Name-the-Reader` — if an output convention is being chosen before the consuming program and version are named, hold the format decision for a round trip through its reader.
+
+## The Permanent Reflex
 
 - Every story that defines an output format names the program (and version)
   that reads it, in the story's text. If there are several, each is named,

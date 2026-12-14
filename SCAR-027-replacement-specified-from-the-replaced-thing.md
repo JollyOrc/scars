@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A test fixture was to be replaced by a generated one. The story specified the
 replacement from the old fixture's own structure: a census of its elements
@@ -19,14 +19,18 @@ In Obsidian2Typst: US-024. G3 found the test facts and the story gained AC-2c
 before the tickets; TICKET-073 found the cover and the note while rewriting
 the manual checks, and the generator and the scratch vault were changed.
 
-## Root cause
+## The Trap
 
 The replacement was described by what the old thing is, not by what each
 user of it asserts or assumes. The users were known (they were counted for
 the migration), but what each one relies on was not listed when the
 acceptance criteria were written.
 
-## Prevention
+## The Circuit Breaker
+
+`!Map-the-Consumers` — if replacement criteria describe the old artefact before anyone has listed what its consumers rely on, hold the criteria until the dependencies are mapped.
+
+## The Permanent Reflex
 
 - Before the acceptance criteria of a replacement are written, list every user
   of the thing being replaced — automated tests, manual checks, docs, scripts

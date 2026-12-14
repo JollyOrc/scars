@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The failure to fix (the export froze) happened only on the user's desktop.
 The test harness (a headless application in a container) did not reproduce
@@ -20,7 +20,7 @@ passed headless at 500 px and at 2560 × 1550; M05, M06 and M07 froze on the
 desktop; the detached renderer, tried on the desktop in M08 and M09 before
 amendment 1, did not freeze; M10 passed.
 
-## Root cause
+## The Trap
 
 The failure depends on the environment (window, display, the application's
 interactive state), and the harness lacked the part that causes it. A
@@ -29,7 +29,11 @@ environment. The story said "freeze: not reproduced in Docker; not claimed",
 but the plan still went from harness results to code without a desktop
 measurement of the chosen approach.
 
-## Prevention
+## The Circuit Breaker
+
+`!Measure-Where-It-Fails` — if a harness cannot reproduce the user's failure and its result is about to justify the fix, hold the claim and measure the approach in the affected environment.
+
+## The Permanent Reflex
 
 - When a failure was seen only in the user's environment and the harness
   does not reproduce it, the chosen approach is measured in the user's

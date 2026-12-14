@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A decision was put to the user as a choice between alternatives. One
 alternative had been measured with the real consumer; the other was described
@@ -18,14 +18,18 @@ always or "only when the target is on another page". The second was chosen.
 Measured afterwards, it oscillated at a page edge (moved from SCAR-008 on
 2026-10-22; the layout side of it is SCAR-021).
 
-## Root cause
+## The Trap
 
 An alternative that was only described looks as solid as one that was
 measured, and the person choosing cannot tell them apart. The cost of
 measuring was saved at the point where it was cheapest, before anyone relied
 on the result.
 
-## Prevention
+## The Circuit Breaker
+
+`!Measure-the-Choice` — if an option is about to be presented on the same footing as an option already measured with the real consumer, pause the recommendation until it is measured or label it explicitly as unmeasured.
+
+## The Permanent Reflex
 
 - Measure every alternative with the real consumer before it is offered as a
   choice; an alternative that only one option was measured for is not an equal

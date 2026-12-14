@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Every manual check (the procedures a human runs in the real application)
 was a section of one file. After sixteen checks it had about 1 600 lines. A
@@ -19,14 +19,18 @@ In Obsidian2Typst: `docs/technical/manual-checks.md`, M1 to M16, split on
 2026-10-29 into `docs/technical/manual-checks/M01.md` to `M16.md` with the
 old file as an index; the version guard now reads each file on its own.
 
-## Root cause
+## The Trap
 
 Text meant to be read by a person was organised for the writer (one place to
 append) instead of for the unit of use. What a human runs, answers or
 approves one at a time is a unit of its own, but the file did not make it
 one, so tools and tests could not address it either.
 
-## Prevention
+## The Circuit Breaker
+
+`!One-Unit-One-File` — if an independently run or approved human procedure is about to become another section in a combined file, pause and give the procedure an addressable file.
+
+## The Permanent Reflex
 
 - Each unit a human runs, answers or approves on its own (a manual check, a
   review checklist, a decision questionnaire, a handover note) is a file of

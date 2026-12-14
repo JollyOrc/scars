@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A tool accepts user input and its own built-in definitions in the same
 format, and processes them as one list: user input first, defaults after.
@@ -24,7 +24,7 @@ own label attributes"; that was never true. Found 2026-10-31 while
 prototyping a map style for US-4.10, when the first render showed red filled
 hexes instead of red outlines.
 
-## Root cause
+## The Trap
 
 "The user can set X" was inferred from the input syntax: the format has a
 line for X, so a line for X must take effect. Precedence — which of two
@@ -32,7 +32,11 @@ definitions of the same name wins, and in what order the sources are
 merged — was not looked up. The tool's docs and syntax describe what can be
 written, not what survives the merge.
 
-## Prevention
+## The Circuit Breaker
+
+`!Check-Precedence` — if a setting is promised because the dependency accepts its syntax, with no evidence it survives the merge, hold the promise until a non-default value takes effect in the real output.
+
+## The Permanent Reflex
 
 - When a dependency combines user input with its own defaults, libraries or
   presets, find out the merge order and the rule for a name defined twice

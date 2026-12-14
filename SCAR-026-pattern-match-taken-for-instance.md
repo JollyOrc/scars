@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A word list was meant to find the uses of some terms as terms. The scan
 counted every match of every word, and the counts were put to the user as the
@@ -19,14 +19,18 @@ In Obsidian2Typst: US-024, TICKET-072. The short-term scan counted "Action" and
 rules terms. The files were restored from the backup, the matches were
 classified by context, and the user chose again on the split.
 
-## Root cause
+## The Trap
 
 A match is evidence that an instance may be there, not an instance. The scan
 answered "where does this string occur", and its numbers were used as the
 answer to "where is the thing we mean". Nothing classified the matches before
 they were counted, offered as a choice, or replaced.
 
-## Prevention
+## The Circuit Breaker
+
+`!Classify-the-Matches` — if raw search matches are about to become a count, choice or replacement list, pause and classify the matches in context.
+
+## The Permanent Reflex
 
 - Before a search result is counted, offered or acted on, classify its matches
   by context (for example: the term as a heading, link or test datum, against

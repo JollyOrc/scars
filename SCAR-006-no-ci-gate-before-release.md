@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Two consecutive releases shipped with failing tests. The failures were not
 caught before tagging because there was no automated enforcement of "tests
@@ -20,7 +20,7 @@ one failure: a guard (only `readNote` may read note text) that the new code
 broke. It was seen only after the commit; the code was fixed and the
 unpushed commit amended.
 
-## Root cause
+## The Trap
 
 - Tests existed but were not all run (or all passing) at release time.
 - The release process was manual and did not include a test step.
@@ -28,7 +28,11 @@ unpushed commit amended.
   iteration", without being tracked or skipped explicitly. This makes it
   impossible to distinguish "known acceptable red" from "new regression".
 
-## Prevention
+## The Circuit Breaker
+
+`!Release-Gate` — if a release is next and the required test set has no current passing result, stop the release and establish its gate.
+
+## The Permanent Reflex
 
 - On a branch where tests come before the code, the full suite is red by
   design, so "the suite is green" cannot gate anything. Name the set that

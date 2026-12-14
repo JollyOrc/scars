@@ -5,15 +5,19 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The RoA character sheets ship as a PDF and as an editable DesignCraft document (ADR 0005 chose DesignCraft partly *because* the owner can edit the result by hand). Every automated test and the manual check M01 looked at the PDF. Opening the editable document, the owner found its text frames overlapping each other and reaching past the page — a frame 360 pt wide holding three words. The PDF could not show it: a text frame has no visible edge. Example (2026-11-22, roa-character-sheets US-001 M01 → #7).
 
-## Root cause
+## The Trap
 
 The acceptance criteria and the tests were written for the form the reader of the product sees (the printed page) and silently assumed the second form (the source document someone edits) would be as good, because both come from one build. The generous frame sizes were a shortcut that was invisible in the checked form.
 
-## Prevention
+## The Circuit Breaker
+
+`!Check-Every-Form` — if a build ships multiple forms and only one has been inspected or tested, hold the handover until every shipped form has evidence against its own criteria.
+
+## The Permanent Reflex
 
 - When a build ships more than one form of its output (a PDF and the editable document, a site and its Markdown, a bundle and its source map), the story names each form and its reader, and states what "good" means for each — for an editable document: frames inside the page, no overlaps, sizes that fit their content.
 - The tests check each form by program, not only the one a viewer opens. Example check: every text frame of the document inside its page, no two overlapping (roa-character-sheets `sheet.test.ts`, AC-17).

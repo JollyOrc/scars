@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Generated output asked where something lands on the page ("print the page
 number unless the target is on this page") and the answer changed the layout
@@ -19,7 +19,7 @@ In Obsidian2Typst: US-018, the same-page variant of `page-ref` with Typst's
 target moved to page 2, and no number was printed (moved from SCAR-008 on
 2026-10-22).
 
-## Root cause
+## The Trap
 
 A rule that reads its own effect is a fixed-point problem. It was tested at
 lengths where the fixed point exists and is reached at once; the lengths
@@ -28,7 +28,11 @@ no warning (corrected 2026-11-03: Typst does warn, "layout did not converge
 within 5 attempts", through `runWithWorld` diagnostics; `compiler.compile`
 drops it — SCAR-032).
 
-## Prevention
+## The Circuit Breaker
+
+`!Check-Convergence` — if a layout decision can move the location it reads and has only been tried away from boundaries, hold acceptance for a page-edge sweep and revise the proposal if the result oscillates.
+
+## The Permanent Reflex
 
 - Output that depends on its own layout (Typst `context`, `locate`, `here`,
   or any "unless it is on this page" rule) is swept across a page edge, step

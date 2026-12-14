@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The output folder `/Users/user/Desktop`, chosen with the system folder
 picker, was joined to the filename as text and then split on `/` with empty
@@ -16,7 +16,7 @@ vault" was tested with `startsWith(vaultRoot)`. The story said "writes only to
 the configured output", and every write had its own copy of "create the
 folders, then write" in three files, none of which checked where it wrote.
 
-## Root cause
+## The Trap
 
 The story named the target ("the configured output") but not what a
 configured value may look like: absolute, relative, with `..`, with `~`, with
@@ -24,7 +24,11 @@ the other platform's separator, or inside a protected folder. The picker could
 return values the story never imagined, and no single place compared a write's
 path with the place the user chose.
 
-## Prevention
+## The Circuit Breaker
+
+`!Resolve-the-Target` — if a user-supplied path is about to be joined or used for a write without classification and containment checks, stop before use and resolve where the write would land.
+
+## The Permanent Reflex
 
 - Every path that comes from the user (setting, prompt, picker) is classified
   before use, and the story has a table of example values with their result:

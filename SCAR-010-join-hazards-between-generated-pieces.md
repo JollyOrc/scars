@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A converter writes a document by concatenating pieces: text, then a call to a
 formatting function, then more text. Each piece was specified and tested on its
@@ -22,7 +22,7 @@ compiler (`~~gone~~.Next` → `#strike[gone].Next` fails; `a/**b**` → `a/*b*`
 fails). A literal `;` after a call would have disappeared from the author's
 text without any error.
 
-## Root cause
+## The Trap
 
 Rules were derived per piece ("what does this function return"), and the
 neighbours were only considered for the one kind of neighbour that had already
@@ -30,7 +30,11 @@ caused a failure (word characters). Every new piece type adds new neighbours
 and new joins; nothing in the process asked "what can the next character do to
 this piece, and what can this piece do to the next character?".
 
-## Prevention
+## The Circuit Breaker
+
+`!Check-the-Join` — if valid pieces are about to be concatenated and their boundary behaviour is untested, stop before accepting the emitter and probe the joins.
+
+## The Permanent Reflex
 
 - For every emitter that concatenates pieces, list the join hazards of the
   target language **per piece type** before writing the examples: what a

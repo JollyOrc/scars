@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The escaping rules for a markup language were derived by trying single
 examples in isolation ("a lone `+` stays plain"). The examples were right for
@@ -18,14 +18,18 @@ In Obsidian2Typst: US-013 AC-3 first said a lone `=`, `-`, `+`, or `12.` needs n
 escape. The round-trip test over every printable character, in four positions
 including "before a line break", failed on `+\n+ y`.
 
-## Root cause
+## The Trap
 
 An example answers "what happens here", not "what happens wherever this text
 can end up". Context that comes **after** the input (a following line break, a
 closing delimiter, a neighbouring element) is easy to leave out because the
 probe has nothing after it.
 
-## Prevention
+## The Circuit Breaker
+
+`!Test-in-Context` — if a rule for embedded output was inferred from a standalone probe, hold the rule until its surrounding positions have been checked.
+
+## The Permanent Reflex
 
 - For any function whose output is embedded in a larger document, test every
   basic input in every position that matters: at the start, in the middle, at

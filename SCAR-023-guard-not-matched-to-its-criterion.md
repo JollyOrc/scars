@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Seven times a test did not match the criterion it named:
 
@@ -38,14 +38,18 @@ Items 1 to 3, 5 and 6 pass when the rule is broken; items 4 and 7 fail when
 nothing is wrong. (Items 1 to 4 gathered from SCAR-010, SCAR-017 and SCAR-018 on
 2026-10-22, Obsidian2Typst; 5 and 6 added 2026-10-31, Vault Compiler.)
 
-## Root cause
+## The Trap
 
 A guard was written from what was easy to match (a name, a pattern, an input
 at hand), not from the criterion it protects, and nothing compared the two.
 A guard that checks less than its criterion cannot fail; a guard that checks
 more blocks the next correct change.
 
-## Prevention
+## The Circuit Breaker
+
+`!Match-the-Criterion` — if a guard is easier to write against an implementation detail than the requirement it represents, stop and compare its pass and fail cases with the criterion.
+
+## The Permanent Reflex
 
 - A guard checks exactly its criterion: not less, not more. Write the
   criterion next to the guard and read both together.

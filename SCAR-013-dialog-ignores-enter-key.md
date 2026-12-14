@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The dialogs of the settings tab (`New preset`, `Rename`) had a text field and an
 `OK` button. Typing a name and pressing Enter did nothing; the user had to
@@ -13,7 +13,7 @@ reach for the mouse. The user story said what the dialog refuses and which
 messages it shows, and the tests checked those messages, but nobody wrote
 down how the dialog is operated, so nobody tested the keyboard.
 
-## Root cause
+## The Trap
 
 The specification described the dialog's data (names, errors) and not its
 interaction. A dialog is built from parts (a field and a button) and the
@@ -23,7 +23,11 @@ handles it. Interaction rules that every user takes for granted are not in
 any acceptance criterion, so they are neither built nor tested. The automated
 tests could not see the gap because they never press a key.
 
-## Prevention
+## The Circuit Breaker
+
+`!Tab-Through-It` — if a dialog with an input field is specified or checked only through its buttons, hold acceptance until the keyboard paths are covered.
+
+## The Permanent Reflex
 
 - Every dialog with an input field is specified with its keyboard behaviour:
   Enter in the field has exactly the effect of clicking the confirming button

@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A page background was drawn from four separately drawn gradient strips. Before
 the handover the rendered page was looked at as a small image (437 px high),
@@ -17,14 +17,18 @@ colour and every gradient was there.
 In Obsidian2Typst: the "A5 MU Print" template (US-023, M13, 2026-10-22); fixed by
 fading each strip to transparent.
 
-## Root cause
+## The Trap
 
 Visual inspection was done at a size chosen for convenience, not at the size
 the reader uses. Defects at joins (overlaps, edges, corners) are a few pixels
 wide and vanish when the image is scaled down, and checks by program count
 parts without looking at how they meet.
 
-## Prevention
+## The Circuit Breaker
+
+`!Inspect-at-Size` — if a visual decision is based on a thumbnail or a count of the parts, hold the handover until reading-size output and joins have been inspected.
+
+## The Permanent Reflex
 
 - A rendered result that is judged by looking at it is inspected at least at
   its printed or reading size (for a page: the whole page at full width, not

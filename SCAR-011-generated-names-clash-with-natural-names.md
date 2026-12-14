@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 US-002 AC-3 made heading labels unique by adding a counter to a repeated title:
 `h-intro`, `h-intro-2`, `h-intro-3`. A heading whose own title is `Intro 2` also
@@ -16,7 +16,7 @@ either: a duplicate label is an error only when something links to it
 (measured: `label occurs multiple times`), so the failure would appear much
 later, in the output of a user whose note happens to contain such titles.
 
-## Root cause
+## The Trap
 
 Uniqueness was specified as "repeats are numbered", which makes the generated
 names distinct from each other but says nothing about names that the source
@@ -24,7 +24,11 @@ itself produces. Any rule that builds an identifier from user text (labels,
 file names, anchors, footnote keys) has two name spaces: the generated suffixed
 names and the natural ones.
 
-## Prevention
+## The Circuit Breaker
+
+`!Reserve-All-Names` — if a uniqueness rule numbers repeats without checking names the source can already produce, hold the rule until a natural suffix collision is covered.
+
+## The Permanent Reflex
 
 - When a rule makes names unique, state the invariant ("no two names are equal")
   and not the procedure ("the second one gets -2"). Then ask which natural input

@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A rule that reads a setting was decided and written for the setting's default
 value, then generalised in words to every allowed value. All examples, all
@@ -20,7 +20,7 @@ level-`(L − 1)` heading". For `L = 3` the pages of a new `#` section showed a
 (`runningHeaderLevel: 3`) found it; the user decided "the last heading of
 level at most `L`", which gives the same results for level 2.
 
-## Root cause
+## The Trap
 
 The decision was asked and answered in terms of the default ("H2", "H1"), and
 the generalisation to any value was written without an example of its own. A
@@ -28,7 +28,11 @@ default value hides the cases where the rule's levels or thresholds meet the
 structure differently (here: level `L − 1` is no longer the top level when
 `L` is 3).
 
-## Prevention
+## The Circuit Breaker
+
+`!Leave-the-Default` — if a rule claims to work at configurable values but examples cover only the default, hold the criterion until the range and a non-default interior case are covered.
+
+## The Permanent Reflex
 
 - Every rule that reads a setting has one AC example at the default, one at
   each end of the allowed range, and one at a non-default value in the middle.

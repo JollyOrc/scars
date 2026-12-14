@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Three times in one week the user found a defect, it was fixed on the control
 where it showed, and the identical defect was found next on a sibling:
@@ -21,7 +21,7 @@ where it showed, and the identical defect was found next on a sibling:
    folder, which even creates a folder per typed character) still saved on every
    key and was found one build later (`0.1.0-m5.6`).
 
-## Root cause
+## The Trap
 
 A fix was written for the instance in the bug report, not for the class of the
 bug. The code had no single place for the pattern (five copies of "save on every
@@ -29,7 +29,11 @@ key"), so nothing pointed at the siblings, and the tests named the instance
 (`Trim width`), not the rule ("no field is saved on a half-typed value"). No
 step in the fix asked "where else does this exist?".
 
-## Prevention
+## The Circuit Breaker
+
+`!Search-the-Class` — if a fix is scoped to the reported instance before checking for siblings, pause the local patch and enumerate the matching pattern.
+
+## The Permanent Reflex
 
 - Every fix starts with a search for the pattern, not the instance: `grep` for
   the call, the control type or the shape of the code that caused the defect

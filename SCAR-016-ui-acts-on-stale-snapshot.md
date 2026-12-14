@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Twice in the settings tab the screen was built from a snapshot of the data and
 then kept, while the data changed underneath it:
@@ -22,7 +22,7 @@ Every automated test was green both times. The tests covered the question and
 the flow with a value that was handed in at the start; none of them changed the
 value between drawing and clicking.
 
-## Root cause
+## The Trap
 
 Handlers were written as closures over a constant read once while drawing
 (`const current = getField(...)`), and the specification described each control
@@ -31,7 +31,11 @@ data, use the control" was never an acceptance criterion, and the manual check
 tried the controls on a freshly opened tab first. Both defects hide in a
 tab that has been open for a while, which is how a user really works.
 
-## Prevention
+## The Circuit Breaker
+
+`!Read-on-Action` — if a control acts on a value captured at draw time or was checked only immediately after opening, pause acceptance until a change between draw and action is covered.
+
+## The Permanent Reflex
 
 - A handler reads the state when it runs. It never uses a value that was read
   while drawing, except as the text it displays. Pass a reader function

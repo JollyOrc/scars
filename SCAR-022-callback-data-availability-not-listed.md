@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A story let a menu decide its items from data that is only available through
 an asynchronous read. The framework builds the menu synchronously: the
@@ -18,7 +18,7 @@ it was built; Obsidian's `editor-menu` and `file-menu` callbacks are
 synchronous and file bytes come only from `vault.readBinary` (moved from
 SCAR-008 on 2026-10-22).
 
-## Root cause
+## The Trap
 
 The types were read for the options of the calls, not for the timing of the
 callback, and nobody listed which data the handler needs and when each piece
@@ -26,7 +26,11 @@ is available. A callback's timing is part of its contract, but it is not
 visible in the call the code makes; it is visible only in the type of the
 callback.
 
-## Prevention
+## The Circuit Breaker
+
+`!Map-Callback-Data` — if a framework callback needs a value whose availability at invocation has not been established, pause the design until the data and timing contracts are reconciled.
+
+## The Permanent Reflex
 
 - For every callback the code hands to a framework (an event, a menu, a
   command, a render hook), read from its type whether it runs synchronously:

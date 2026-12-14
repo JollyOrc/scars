@@ -25,7 +25,7 @@ Follow this order strictly — do not skip ahead:
 
 0. **SCAR review** — before touching any user story, test or code, read
    `scars/README.md` and every SCAR file under `scars/`, and check the new
-   instructions, issue or user story against the Prevention list of every
+   instructions, issue or user story against the Permanent Reflex of every
    SCAR, using the shared gate table [`GATES.md`](GATES.md). Flag
    any gap to the user before proceeding; do not paper over it with a guess
    or a TODO.
@@ -136,7 +136,7 @@ any non-obvious constraint (clamping, ordering, side effects):
    `30_scar_checks.md`. G0 story review, before a story or an amendment is
    written (every SCAR); G1 story written, before tests; G2 tests written,
    before tickets; G3 tickets written, before code (each ticket's "SCAR
-   check" section goes through the Prevention list of every SCAR, item by
+   check" section goes through the Permanent Reflex of every SCAR, item by
    item); G4 before a ticket is declared done and before every manual-test
    handover (with the gate and the pass counts); G5 closing a story — does
    anything found generalise into a SCAR? Which SCARs are checked again at

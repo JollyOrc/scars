@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Markdown puts blocks inside containers by marking the start of every line:
 `> ` for a quote, indentation for a list item. The compiler's rules for code
@@ -17,7 +17,7 @@ code. And an embed on a quote line, `> ![[Note]]`, put only the first line of
 the note in the quote; every other line of the inserted note started without
 `> ` and fell out of the container.
 
-## Root cause
+## The Trap
 
 Each line-start rule was specified and tested only on top-level lines. The
 stories never listed the containers a line can be in, so no rule said whether
@@ -26,7 +26,11 @@ that text inserted into a container must carry the marker on every line.
 SCAR-009 ("text moved into a new container starts a new block") covers the
 join; this is the reverse: the rule cannot see into the container at all.
 
-## Prevention
+## The Circuit Breaker
+
+`!Check-the-Container` — if a line-start rule or inserted line is tested only at the top level, hold acceptance until marker handling and container boundaries are specified and tested.
+
+## The Permanent Reflex
 
 - When a story defines a rule by the start of a line (a fence, a heading, a
   list item, indentation, a marker), list the containers a line can be in and

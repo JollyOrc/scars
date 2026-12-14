@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Tooling that edits files for a test (mutation runs, scripted edits, probe
 setups) assumed its own effect instead of checking it. Five times in three
@@ -31,14 +31,18 @@ stories:
    the file. The change was applied again and the mutation run repeated from
    a backup copy (2026-11-07, Vault Compiler #116).
 
-## Root cause
+## The Trap
 
 Each tool step was treated as done when the command ran without an error, not
 when its effect was shown. A mutation run in particular trusts its undo: if
 the restore is wrong, every later mutant tests something else, and the report
 ("all caught") is false evidence.
 
-## Prevention
+## The Circuit Breaker
+
+`!Verify-the-Restore` — if test tooling will write to source files without uniquely addressed originals and a verifiable restore, stop before mutation, or stop the run and invalidate its results if restoration fails.
+
+## The Permanent Reflex
 
 - Back up every file a run may change by its full relative path (mirror the
   tree: `mkdir -p "$S/$(dirname "$f")"; cp "$f" "$S/$f"`), never by its base

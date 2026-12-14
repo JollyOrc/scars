@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The compiler decides how to treat a note by its first non-empty line: a
 heading makes it heading-first, anything else makes it a preamble file, and
@@ -18,7 +18,7 @@ vault). Other rules read the same raw text: a YAML comment `# …` looked like a
 heading or a section anchor, and a list item `- [[Note]]` looked like a ToC
 entry to expand.
 
-## Root cause
+## The Trap
 
 The stories described a note's content but not the format of the file: which
 parts of the file are not content (a metadata header, a byte-order mark,
@@ -27,7 +27,11 @@ line-ending differences). Each rule that looks at "the start of the file" or
 content before the rules ran, and no test had a note whose first line was
 anything but content.
 
-## Prevention
+## The Circuit Breaker
+
+`!Separate-Content` — if a positional rule is about to classify raw file text before format metadata is removed, hold the rule until its input is normalised.
+
+## The Permanent Reflex
 
 - When a story classifies or rewrites input by its position ("first line",
   "first heading", "whole file is one embed"), list the parts of the file format

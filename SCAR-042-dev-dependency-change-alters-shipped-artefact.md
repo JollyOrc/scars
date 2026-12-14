@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 Test tools (a test runner and a formatter) were added as development
 dependencies. The package manager resolved the new tree and, to satisfy a
@@ -19,7 +19,7 @@ postcss 8.4.47 → 8.5.32 and nanoid 3.3.7 → 3.3.20; the `main.js` checksum
 changed from `628d…` to `9baa…`. postcss was pinned back; the remaining
 8-line difference was the nanoid fix of CVE-2024-55565, accepted by the user.
 
-## Root cause
+## The Trap
 
 "Development dependency" was read as "cannot affect the product". A package
 manager resolves one tree for development and runtime packages together;
@@ -28,7 +28,11 @@ shared runtime package. Nothing in the workflow compared the artefact before
 and after a dependency change, so the only signal would have been a user's
 bug report.
 
-## Prevention
+## The Circuit Breaker
+
+`!Compare-the-Artefact` — if a development dependency change is about to be accepted without comparing the shipped build, pause acceptance and identify any bundle differences.
+
+## The Permanent Reflex
 
 - Record the checksum of the release artefact (the bundle, the package)
   before any dependency change, rebuild after it, and compare. A difference

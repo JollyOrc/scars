@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A function that answers a question ("which file does this link point at?")
 also recorded what it found: it added a warning and counted a missing
@@ -26,7 +26,7 @@ where the user reads warnings.
 In the Obsidian Vault Compiler: `resolve` in the compiler, found through #88 (a false
 "Missing include" per map) on 2026-10-31; fixed by US-8.5 (#93, v0.17.1).
 
-## Root cause
+## The Trap
 
 The query and the report were one function, so whoever wanted the answer got
 the report too. The first callers were the ones that also reported, so the
@@ -35,7 +35,11 @@ the answer and its side effects were patched locally (save and restore one
 counter), which hid the coupling instead of removing it. Tests asserted that
 *some* warning appeared, never that each problem appeared once.
 
-## Prevention
+## The Circuit Breaker
+
+`!Keep-Lookups-Pure` — if a read-only caller must save and restore state to avoid a lookup reporting a problem, stop adding local workarounds and move reporting to the acting caller.
+
+## The Permanent Reflex
 
 - Keep lookups free of side effects: a function that answers a question
   returns everything the caller may need to report (missing, ambiguous, the

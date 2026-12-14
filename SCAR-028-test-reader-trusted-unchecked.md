@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The tests read the text of a PDF with a small reader of their own. Some
 paragraphs were missing from what it returned, although the PDF showed them.
@@ -20,7 +20,7 @@ In Obsidian2Typst: US-028 spike and US-026 G2 (2026-10-28). `readPdfPages`
 lost the text after a run such as `(\000(\000\006\000)\000*)`; replaced by a
 tokenizer that counts nesting; all other integration tests stayed green.
 
-## Root cause
+## The Trap
 
 A reader written for the tests is a dependency like any other, but it was
 treated as an instrument that cannot be wrong. Its pattern was written from
@@ -28,7 +28,11 @@ the strings seen at the time, not from the syntax the format allows, and a
 reading that came back short was explained by the input instead of checked
 against the reader.
 
-## Prevention
+## The Circuit Breaker
+
+`!Check-the-Reader` — if a test reader reports less than the source contains, stop attributing the result to the input and challenge the reader with a known case.
+
+## The Permanent Reflex
 
 - When a reader returns less than the source holds, check the reader first:
   read a known input with the same feature (here a page that shows the text)

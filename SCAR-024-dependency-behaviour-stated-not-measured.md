@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 An acceptance criterion described what a third-party tool would do with the
 plugin's output, as a fact: the generated document imports the template "so
@@ -18,13 +18,17 @@ In Obsidian2Typst: US-008 AC-9 (Done 2026-10-17); Typst's `#import` does not
 carry `#set` and `#show` rules; found 2026-10-22 with the preset
 "A5 MU Print", corrected by US-023.
 
-## Root cause
+## The Trap
 
 A sentence about a dependency read like part of the specification, so it was
 treated as settled. Only the part that the implementation exercised got a
 test; the rest was taken from expectation, not from the tool.
 
-## Prevention
+## The Circuit Breaker
+
+`!Verify-the-Dependency` — if a dependency claim is entering a story without a real-tool result for that behaviour, hold the story or explicitly mark the unresolved assumption.
+
+## The Permanent Reflex
 
 - Every statement in a story about what a dependency does is split into its
   parts ("functions are available", "rules apply"), and each part has a test

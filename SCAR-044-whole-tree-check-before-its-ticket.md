@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The first ticket of a story introduced a type check over the whole tree, and
 its tests included "the current tree passes". The tests of the later tickets
@@ -17,14 +17,18 @@ definition of done, and the release gate was red for reasons it did not own.
 In obsidian-webpage-export: US-001 ticket #1 (2026-10-30): 26 of 28 tests; the two
 whole-tree typecheck tests waited for #3; the user decided to keep #1 open.
 
-## Root cause
+## The Trap
 
 Tests were assigned to tickets by the acceptance criterion they check, not by
 what must exist for them to pass. A check over the whole tree depends on
 every file in it, including the red tests that the process requires to be
 written before any code (SCAR-003).
 
-## Prevention
+## The Circuit Breaker
+
+`!Place-the-Gate` — if a whole-tree check depends on files or red tests owned by unfinished tickets, stop assigning it as a passing gate there and amend its scope or placement.
+
+## The Permanent Reflex
 
 - When tests are written (G2), list every check that reads the whole tree
   (type check, lint, "all pages", counts) and name the ticket after which it

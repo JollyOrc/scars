@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 To carry information through a pipeline that only passes text along, the
 code wrote invisible markers into the text itself (an HTML comment in front
@@ -23,14 +23,18 @@ anchor.
 In the Obsidian Vault Compiler: location markers for warning lines, US-8.4 AC-5 (#97,
 v0.18.0); fixed before release by leaving embeds unmarked.
 
-## Root cause
+## The Trap
 
 A marker written into shared text is input for every step that reads that
 text after it, not only for the step it is addressed to. The design listed
 the reader it served and the place it is removed, but not the other readers
 between the two, and none of their tests ran with markers present.
 
-## Prevention
+## The Circuit Breaker
+
+`!Map-the-Readers` — if a marker is about to enter shared text without accounting for readers before removal, pause insertion and map the intervening readers or choose a side channel.
+
+## The Permanent Reflex
 
 - Prefer side channels (a map from position or id to data) over markers in
   the text. When markers are needed, write the list of every step that reads

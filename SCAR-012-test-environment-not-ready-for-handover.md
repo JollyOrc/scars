@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 The manual checks M2 and M3 (US-008) were handed to the user after the code
 and the automated gate were green. The user enabled the plugin in the scratch
@@ -16,7 +16,7 @@ folder but never copied to the vault. The version number was the same in both
 builds, so nothing on screen told the user (or the developer) that the build
 was old, and the failure looked like a bug in the new code.
 
-## Root cause
+## The Trap
 
 "Done" was defined as "the gate is green". The step between the gate and the
 human (put the current build in the place where the human will run it, with
@@ -25,7 +25,11 @@ the instructions did not name the vault or say that a rebuild must be copied
 again. In addition, every build carried the same version, so a stale build was
 indistinguishable from a current one.
 
-## Prevention
+## The Circuit Breaker
+
+`!Prove-the-Handover` — if a manual check is ready to send but the installed build, fixture or starting state is unverified, hold the handover and verify the actual environment.
+
+## The Permanent Reflex
 
 - Before handing anything to a human, make the test environment complete and
   current as far as it can be done from here: build, install the build in the

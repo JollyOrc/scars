@@ -45,11 +45,14 @@ environment check compares the copies with the master.
 
 ## Format
 
-Each SCAR covers:
+Use these four sections in order:
 
-- **What went wrong** — the observable symptom, with a brief project example
-- **Root cause** — the underlying reason it happened
-- **Prevention** — concrete changes to process or practice
+- **The Wound** — record the observed failure and its consequence, with the project example or evidence.
+- **The Trap** — name the tempting shortcut that led to the failure and why it seemed reasonable.
+- **The Circuit Breaker** — name the trigger and say what to pause. If the current promise cannot be met safely, revise it or counter-offer.
+- **The Permanent Reflex** — give the steps to take after the stop, in the order they are used, and the check that shows they worked. Keep later incidents under a recurrence heading or alongside the step they refined.
+
+See [The four-part Synthetic Scar structure](https://dev.to/gde/giving-ai-pain-the-architecture-of-synthetic-scars-the-rapid-regret-miner-1740).
 
 ## Index
 

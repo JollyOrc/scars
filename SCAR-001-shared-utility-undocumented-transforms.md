@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 A shared utility function was written for one purpose and later reused in a
 new context. One of its internal transformations (in this case converting
@@ -18,14 +18,18 @@ In the Obsidian Vault Compiler: `titleFromFilename` was used to derive injected 
 headings. Its hyphen→space conversion is right for human-readable link labels
 but wrong for heading text that should preserve filename punctuation.
 
-## Root cause
+## The Trap
 
 The function had no documentation listing its transformations. A new caller
 could only discover what it does by reading the implementation — and even
 then it's easy to notice the happy-path behaviour ("strips extension, capitalises")
 without noticing a secondary transform ("also replaces hyphens with spaces").
 
-## Prevention
+## The Circuit Breaker
+
+`!Reuse-Contract` — if adding a caller for a shared utility whose transformations are undocumented or unverified, pause reuse until every transformation is accounted for.
+
+## The Permanent Reflex
 
 - Every shared utility that applies more than one transformation should have a
   doc comment enumerating **all** of them, including ones that may seem minor.

@@ -5,7 +5,7 @@
 
 ---
 
-## What went wrong
+## The Wound
 
 M3 (US-008, US-007) passed. Afterwards the tester added that the PDF had no
 visible text; he had not reported it because the check did not say text was
@@ -14,7 +14,7 @@ an empty font list, and the compiler does not warn about that (spike S4:
 unknown families and missing glyphs are silent). The images were in the PDF, so
 the output looked plausible at a glance.
 
-## Root cause
+## The Trap
 
 Success was defined by the absence of errors and by the presence of
 containers (file exists, `%PDF-` header, size above 1000 bytes, page size),
@@ -27,7 +27,11 @@ does not assert. The known state ("the font list is empty until US-010") was
 noted in the code but never connected to a statement of what the user then
 gets.
 
-## Prevention
+## The Circuit Breaker
+
+`!Prove-the-Content` — if a green end-to-end check only proves that a container exists or no error was raised, hold acceptance until the expected content has been observed.
+
+## The Permanent Reflex
 
 - An end-to-end acceptance criterion names the content that must be in the
   output, not only that producing it did not fail: for a PDF, the text of a
