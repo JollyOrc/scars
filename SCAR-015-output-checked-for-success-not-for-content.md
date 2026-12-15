@@ -73,5 +73,15 @@ gets.
   before the run), not only the checksums. Example (2026-11-17, Game Card Creator US-013 M12 re-check, R7): the
   run reported as passing had not been made; the PDF still had the time of an earlier step; asked, the author
   ran it, and the file's time changed while its bytes stayed equal.
+- Every route that produces the output (export, preview, a publish command)
+  is checked on what it renders, not on the request it sends. At story
+  review, list for each route how many compile passes it runs; a feature
+  that needs passes (balancing, keep rules, fitting) names what the route
+  with fewer passes shows, and that route gets a test on its rendered
+  pages. Example (2026-12-15, RPG Publisher US-018 #63): the preview's
+  tests checked the Typst it sent and were green before any code; the
+  preview compiles once while the export balances two-column sections in
+  up to four compiles, and a single compile let a section overflow into
+  the text after it in 19 of 24 test books.
 - Applies next to: previews, cover pages, headers and footers, fonts per role,
   anything that is judged by looking at it.
