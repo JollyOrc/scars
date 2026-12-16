@@ -317,5 +317,16 @@ more blocks the next correct change.
   `ENTRY_AUTO` from its layout facts; found in M5. The test now runs the
   export's after-compile reporters over the same facts (red on the old
   example, green after it named its layout).
+- The example a ticket or criterion names is itself a test, with its exact
+  input and through the user's whole path, before any variation of it. A
+  neutral stand-in (`todo` for a real keyword) is an extra case: the real
+  value may be read, removed or changed by an earlier step that the stand-in
+  passes untouched. When checking work that was handed over, run the ticket's
+  example first. Example (2026-12-16, RPG Publisher #84): the ticket named
+  `[[#Pier columns]]` for `## Pier %% columns %%`; the 20 new Book tests used
+  `%% todo %%`. Book takes its own markers out of a heading before it indexes
+  the headings, so the whole gate was green and the ticket's example still
+  failed. Found by running that example on the finished work; a test for each
+  real marker was added (7 red before the fix).
 - Applies next to: text checks over source files, guards over generated
   output, wiring tests, fakes of a framework, sweeps over generated cases.
