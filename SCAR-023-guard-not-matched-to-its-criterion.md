@@ -330,3 +330,11 @@ more blocks the next correct change.
   real marker was added (7 red before the fix).
 - Applies next to: text checks over source files, guards over generated
   output, wiring tests, fakes of a framework, sweeps over generated cases.
+- A test of a position or an order places its subject where the default would
+  not put it, and names the output with the rule removed. Before a fixture is
+  used, run it through the real producer and read the output at the place the
+  case claims to test. Examples (2026-12-17, RPG Publisher US-022 G2): a
+  back-notes note listed last made "after Tides" true without the rule; a note
+  `Imprint.md` holding `# Colophon` was meant to test the Colophon heading
+  rule, but Compile writes the note's name as its heading (`## Imprint`), so
+  the rule could never see it.

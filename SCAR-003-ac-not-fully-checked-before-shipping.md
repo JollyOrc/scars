@@ -70,3 +70,9 @@ no test and the gap is invisible until someone reads the spec again.
   G5 prediction for a book run already showed a leftover page break, an
   empty page, but it was not read against the criteria, and the report said
   "no empty page".
+- A delegated agent's report lists every reading of the story it chose; each
+  is checked against the story's own messages and examples before the work is
+  accepted. A message that names a state means that state is allowed. Example
+  (2026-12-17, RPG Publisher US-022 #90): the agent gave a glossary section
+  without hand-written terms no entries, though the story's own warning told
+  the author to add exactly such a section.

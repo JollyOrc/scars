@@ -65,3 +65,9 @@ structure differently (here: level `L − 1` is no longer the top level when
 - Applies next to: page-number position and format (US-018), heading levels,
   numbering patterns, thresholds such as `cropWarningPercent`, column counts
   and any future per-preset rule.
+- A pair of setting values counts only if some case in the file gives
+  different output for the two values, or the AC says why it cannot; the
+  AC-to-test map marks the case that proves the setting matters. Example
+  (2026-12-17, RPG Publisher US-022 #91): a Normalise headings on/off parity
+  test ran over a fixture with one heading per note, where the setting changes
+  nothing.

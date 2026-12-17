@@ -83,3 +83,10 @@ during spec writing.
   ending. Example (2026-12-03, Obsidian2Typst #206): the new compile session's
   `end()` terminated the worker but left a compile that was still waiting
   unanswered for ever (rule 8: never a hang); found at G4, guard test added.
+- Compose the story's own ACs with each other, not only with other stories: at
+  G1 and G2 list every pair of the story's ACs that act on the same output
+  element, and give each pair one composed example. Example (2026-12-17, RPG
+  Publisher US-022): AC-3 kept a colophon note's sub-headings and AC-4 took
+  the number off the colophon heading; each was tested alone, and the
+  sub-heading printed as `0.0.1 Credits`, found only by the realistic M16
+  vault.

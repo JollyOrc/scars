@@ -85,3 +85,8 @@ unpushed commit amended.
   only at the release gate. Example (2026-12-04, Obsidian2Typst US-048): a
   ticket commit held five files that prettier would change; only the
   release gate found them.
+- Typecheck (root and every part) and the full lint, formatter included, run
+  before every commit, also a follow-up commit that only touches tests.
+  Example (2026-12-17, RPG Publisher US-022): two G2 tests were rewritten and
+  committed after only their own test run; the root typecheck and prettier
+  failed and needed the follow-up `baa22bb`.
