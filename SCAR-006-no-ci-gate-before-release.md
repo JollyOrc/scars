@@ -91,3 +91,15 @@ unpushed commit amended.
   Example (2026-12-17, RPG Publisher US-022): two G2 tests were rewritten and
   committed after only their own test run; the root typecheck and prettier
   failed and needed the follow-up `baa22bb`.
+- The release prep changes every text that states a release state, not only
+  the release notes and versions: before the release commit, search the
+  stories, the story index and the tickets' status lines for "not released",
+  "awaiting release" and "awaiting <version>", and set each one that this
+  release ships to "released in X.Y.Z" in the same commit. Each answer is
+  checked against the first tag that contains the story's last ticket
+  commit. Example (2026-12-22, RPG Publisher 1.5.0): the release commit held
+  notes, versions and the RELEASES row, but US-021, US-022 and US-023 still
+  read "awaiting release" after the release was published; fixed in a
+  follow-up commit, and the search found six older stories (US-010 to
+  US-020) that had said "not released" since 1.1.1, 1.2.0 and 1.4.0, while
+  the index already named their releases.
