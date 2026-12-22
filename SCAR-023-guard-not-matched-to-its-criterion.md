@@ -91,6 +91,13 @@ more blocks the next correct change.
   compiler without the link lookup the plugin always passes (Obsidian's), so
   the compiler's own name search ran in all tests and never in Obsidian; the
   ambiguous-name report, as first written, could only work in tests.
+  Recurrence (2026-12-22, RPG Publisher US-023 #111): the tests of the
+  settings hint passed the active preset as `{page: {footer: {right:
+  ['pageNumber']}}}`, a shape the preset reader never makes (it gives
+  `{footer: {slots: {right: [{kind: 'pageNumber'}]}}}`), and only with a
+  slot written; a half that sets only `size` or `color` is not explicit
+  (AC-1) but the row said its old key was unused. Found by feeding the
+  reader's own output to the rig (G5 review probe).
 - A fixture that stands in for a dependency's output is taken from that
   output, in the exact form the real path produces it (after serialisation,
   encoding, normalisation), not written by hand. Hand-written fixtures pick

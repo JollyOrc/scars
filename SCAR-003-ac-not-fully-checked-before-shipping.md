@@ -76,3 +76,22 @@ no test and the gap is invisible until someone reads the spec again.
   (2026-12-17, RPG Publisher US-022 #90): the agent gave a glossary section
   without hand-written terms no entries, though the story's own warning told
   the author to add exactly such a section.
+- At G2 every expected number, text or position that is not copied from the
+  story's own example has a stated source in the test file or the G2 entry:
+  a measurement of the old code or of a control run of the same fixture
+  (feature off; the golden file of SCAR-027), never a formula or "index +
+  1". A reader the test depends on is tried on a known input before its
+  output is an expected value (SCAR-028). Every fixture that must contain
+  the case under test asserts that precondition in its own `expect` (the
+  count of pages, items or rows is greater than 0, named for the case),
+  separately from the assertion about the feature, so a `> 0` cannot pass on
+  an empty fixture. A test whose title and assertion disagree, or that reads
+  a result from a stage that has not produced it yet (a warning before the
+  compile), is a G2 defect, found by reading the test beside its criterion
+  before the G2 entry is written.
+- At G4 the tests that had to be corrected at code time are listed with old
+  value, new value and cause, and counted by root cause, not by test; a
+  cause that appears twice in one story is a gap in this reflex, to be
+  reported at G5. Example (2026-12-22, RPG Publisher US-023 #109, #110): 22
+  red tests, 8 causes; one cause (a warning read before the compile)
+  accounted for 14 tests.

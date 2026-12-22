@@ -131,5 +131,14 @@ indistinguishable from a current one.
   sample note has warnings; the steps did not say so, and the tester had to
   find and switch it off. The corrected step expects the stop and uses it as
   proof that the imported setting is in force.
+- A "not checked" item in a dry-run report that is a precondition of a step
+  of the manual check (a setting absent from the test vault's own settings
+  file, a folder the command refuses to use) is closed before the handover
+  by running that step with the test vault's own settings file, not a
+  probe's. Example (2026-12-22, RPG Publisher M24 step 7): the report listed
+  "compile defaults without a `compile` entry in `data.json`" under not
+  checked; Publish Game refused with `vault-folder: name a folder, not the
+  vault root` on the tester's first run, and the test vault and its
+  generator were fixed afterwards.
 - Applies next to: every manual check (M1, M2, M3, later ones), release
   candidates, builds sent to other testers.

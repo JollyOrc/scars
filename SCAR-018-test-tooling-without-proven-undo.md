@@ -255,6 +255,18 @@ the restore is wrong, every later mutant tests something else, and the report
   the release. Example (2026-12-04, Obsidian2Typst US-048): a staged release
   prep and an unpushed ticket commit sat in one tree when the release commit
   was due.
+- A formatter or fixer that writes (`prettier --write`, `eslint --fix`) is a
+  scripted edit. Run `--check` over the tree; run `--write` only over the
+  files the ticket changed, named one by one (`git diff --name-only`,
+  untracked files added), never over a folder. After any such run `git
+  status --short` is compared with the ticket's approved file list; a file
+  outside the list is reported, not committed, and restored only from a
+  byte-identical backup or with the owner's go (the restore command is
+  itself a destructive git action). A brief that hands a ticket to a
+  subagent names this rule. Example (2026-12-22, RPG Publisher US-023 #109):
+  a subagent ran Prettier over `src` and `tests/unit` and reformatted 16
+  files outside the ticket (whitespace and line-wrap only); the restore
+  needed the owner's go and a gate rerun.
 - Applies next to: every mutation run, every scripted refactor, probe setups
   that write into the project, install scripts, manual-check fixtures,
   commits and publishes after a manual check, new files written by a tool.

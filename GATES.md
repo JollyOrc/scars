@@ -25,7 +25,7 @@ A new SCAR adds its row here in the same commit.
 |----|-------|-------|-------|
 | SCAR-001 | Shared utilities reused without documenting their transforms | G2 | both |
 | SCAR-002 | Specifications written only for the top-level happy path | G1, G2 | both (G2 added 2026-12-17, RPG Publisher US-022) |
-| SCAR-003 | Acceptance criteria not fully checked before shipping | G1, G2 | both |
+| SCAR-003 | Acceptance criteria not fully checked before shipping | G1, G2, G4 | both (G4 added 2026-12-22, RPG Publisher US-023) |
 | SCAR-006 | No automated test gate before release; test failures accumulated silently | G4 | both |
 | SCAR-007 | Acceptance criteria stated without concrete input/output examples | G1 | both |
 | SCAR-008 | Third-party drawing API used with guessed arguments; blank output misread as a verdict on the library | G2 | both |
