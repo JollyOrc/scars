@@ -110,6 +110,14 @@ step in the fix asked "where else does this exist?".
   `node:zlib` gzip to fflate, but Book's sample-vault generator kept
   `node:zlib` deflate, whose bytes differ between macOS and Linux; found
   only when the full gate ran in a Linux container.
+- A value of a dependency read in several places is read through one
+  helper, with a text check that no other source reads it. Example
+  (2026-12-23, RPG Publisher #118): seven readers of Typst's `page.margin`
+  (columns, tables, pictures, header and footer pictures, keep checks, the
+  footnote repair) each had their own copy of the reading, and all seven
+  carried the same wrong assumption about its form. They now call one
+  `o2t-margin(side)`, and a test fails when `page.margin` stands in any other
+  source file.
 - Applies next to: every defect found in M-checks (stale screens SCAR-016,
   confirmations SCAR-014, Enter key SCAR-013, validation, number formats), and to
   every refactor that copies a block between rows.

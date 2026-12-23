@@ -87,5 +87,11 @@ one path that shows nothing proves nothing about the others.
   Compiler plugin review PR-60): an index was proposed from a synthetic
   benchmark (2.4 s compile) while the user's own compile feels like less
   than a second; it was not worth building.
+- A claim that an output stays the same names the form compared (PDF,
+  source text, report) and holds only for that form. Example (2026-12-23,
+  RPG Publisher #118 G3): the ticket said the footnote example comes out
+  "byte for byte" the same after the change; only the PDFs had been compared,
+  and the written `.typ` gained 8 lines (two tests had to be updated at G4 —
+  SCAR-046).
 - Applies next to: compiler and renderer APIs with several entry points,
   limits and counts offered as choices, performance and size findings.

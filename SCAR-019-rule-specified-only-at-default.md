@@ -62,6 +62,17 @@ structure differently (here: level `L − 1` is no longer the top level when
   Example (2026-11-16, Game Card Creator US-011): the example "size step 1" gave 8.1 pt like the default step, and
   the cards of a kind always started at card 0, so positions and indexes agreed; both were found only by mutants at
   the code stage and replaced (step 0.3 gives 8.2).
+- Every built-in preset or default configuration the product ships runs
+  through every layout feature at least once in the tests: the shipped
+  defaults are what most users export with. A group of settings that a
+  dependency may fold when all of them are equal (four page margins, four
+  paddings) has one case where all are equal, not only a pair. When a test
+  is moved off a configuration because it crashes, the crash is a ticket and
+  the configuration comes back into the tests with its fix. Example
+  (2026-12-23, RPG Publisher #118): the built-in "A4 digital" preset has
+  four margins of 20 mm; columns and page pictures failed on it from 1.4.0
+  (#62, #65), since no test used it, and #116's tests had moved to margins
+  1 mm apart once the crash was seen.
 - Applies next to: page-number position and format (US-018), heading levels,
   numbering patterns, thresholds such as `cropWarningPercent`, column counts
   and any future per-preset rule.

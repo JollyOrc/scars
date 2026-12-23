@@ -88,5 +88,13 @@ test; the rest was taken from expectation, not from the tool.
   release notes, not one tool's. Example (2026-12-02, Vault Compiler US-7.6
   AC-5): the story said Node 22.12 (vitest 5) while eslint 10 needs ^22.13;
   the G0 review had both numbers. Corrected at #143.
+- Code that reads a value a dependency hands back at run time measures
+  every form the value can take (the inputs that make the dependency fold,
+  widen or default it: equal parts, `auto`, a ratio, one value for all)
+  before the reader assumes one form. Example (2026-12-23, RPG Publisher
+  #118): Typst 0.14.2 gives `page.margin` back as one length when all four
+  sides are equal on single pages, and as a dictionary otherwise (always a
+  dictionary with inside/outside). Seven readers took `.top` or `.at(..)`
+  of a dictionary, and the export failed on the built-in A4 digital preset.
 - Applies next to: compiler and renderer behaviour, Obsidian API timing and
   events, file formats, library defaults.
