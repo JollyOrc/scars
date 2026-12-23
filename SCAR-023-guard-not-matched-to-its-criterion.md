@@ -206,6 +206,19 @@ more blocks the next correct change.
   focusable element afterwards, so no test could see that the replace question
   opened on Replace. The new fake copies the measured behaviour; the test was
   red on the old code before the fix.
+  Recurrence (2026-12-23, RPG Publisher #116): a scripted compiler served
+  layout records with five relations no real compile gives (a "pre" record
+  12 pt above its region, no pre record on facing pages, a pair marked as a
+  spread, a column record without x, a limit case that cannot occur); found
+  only when the relations of ~450 real records were written down as a shape
+  check. Prevention: a stand-in's data is checked against a shape measured on
+  real output, on every record it serves, not only when it is written.
+- A test built on a reproduction input keeps a premise control: the defect
+  shows with the fix off. Another part of the same fix, or a later change,
+  can cure the input; the premise control then turns red instead of the test
+  turning vacuously green. Example (2026-12-23, RPG Publisher #116): the
+  callout-title fix cured the inputs of the keep-break and warning tests;
+  their premise controls caught it and the inputs were replaced.
 - Tests written for one interface are proven against a throwaway reference
   of that interface before the tickets, **all of them together**, not only the
   group that is easy to reference: a text check over the entry point, a

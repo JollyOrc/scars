@@ -37,6 +37,11 @@ against the reader.
 - When a reader returns less than the source holds, check the reader first:
   read a known input with the same feature (here a page that shows the text)
   and compare, before any explanation of the input is written down.
+  The reader's definition of the defect is checked against the defect as the
+  user sees it. Example (2026-12-23, RPG Publisher #116): the empty-page
+  reader also required an empty running header, but the empty page in the
+  owner's book kept its header and folio; ~4,200 test exports reported no
+  empty page partly because of the reader.
 - A reader of a file format is written from the format's syntax rules (nesting,
   escapes, alternative forms such as hex strings) and gets a test per rule,
   not only for the strings seen so far.

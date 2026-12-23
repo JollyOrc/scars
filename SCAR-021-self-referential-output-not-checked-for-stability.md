@@ -61,5 +61,15 @@ drops it — SCAR-032).
   equal title bands called the run-wide measurement from every card's builder with the statblocks of all cards;
   38 cards took 1.3 s, 120 took 7.7 s and 200 failed in typst.ts (`unreachable`). Measured once and kept in a
   state, 200 take 1.3 s; a test now compiles 200 cards. The story had listed this as "not measured yet".
+- A decision pinned to stop an oscillation was read against a layout that
+  later passes change. It is tested once more against the final layout (a
+  last check after every pass that recompiles), or the premise of the pin is
+  stated and checked there; a pin is never trusted past the layout it read.
+  Example (2026-12-23, RPG Publisher #116): a keep break pinned in an early
+  keep pass stayed after later passes made it unneeded, and a whole page of
+  the owner's book stayed empty; image-fit decisions pinned before the keep
+  passes were compared with the moved layout and warned "did not fit … needs
+  183 %". Invented books reproduced it only after ~5,600 exports. Fixed by a
+  last check that takes out every unneeded break, pinned or not.
 - Applies next to: running headers, "continued" markers, keep-together rules,
   anything that reads a page number or a position.
