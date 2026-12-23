@@ -71,5 +71,13 @@ drops it — SCAR-032).
   passes were compared with the moved layout and warned "did not fit … needs
   183 %". Invented books reproduced it only after ~5,600 exports. Fixed by a
   last check that takes out every unneeded break, pinned or not.
+- A check made after the passes rechecks **every** kind of decision the
+  passes make (added and taken out), against the final layout, and lists
+  every step that recompiles after the decision was taken. Recurrence
+  (2026-12-23, RPG Publisher #117, the day #116 added the point above): the
+  #116 last check rechecked only the breaks it could take out; a region that
+  the column balancing or the footnote repair pushed across a spread after
+  the keep passes had ended got no break and no warning (6 of 94 exports
+  that ran those passes). The check now also adds the missing breaks.
 - Applies next to: running headers, "continued" markers, keep-together rules,
   anything that reads a page number or a position.

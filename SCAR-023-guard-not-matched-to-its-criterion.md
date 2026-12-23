@@ -219,6 +219,21 @@ more blocks the next correct change.
   turning vacuously green. Example (2026-12-23, RPG Publisher #116): the
   callout-title fix cured the inputs of the keep-break and warning tests;
   their premise controls caught it and the inputs were replaced.
+  The same holds for a search: a sweep that finds no defect first counts how
+  often the step it suspects ran at all. Example (2026-12-23, RPG Publisher
+  #117 G0): 300 random books gave no hit, and none of them had made the
+  column balancing or the footnote repair recompile even once; with inputs
+  known to set off both passes the defect showed in 6 of 94 exports.
+- A test harness that calls the product's entry point passes what the
+  product passes: it is compared field by field with the product's own call
+  (the export command's `runExport` call), and an option the product starts
+  passing is added to every harness that calls the same entry point (search
+  for the entry point, not for one harness). Recurrence (2026-12-23, RPG
+  Publisher #117): the keep tests' harness converted without the footnote
+  repair plan and passed neither the repair nor the image-fit fallback, so no
+  keep test ever ran the repair; kept regions pushed across a spread by the
+  repair went unseen until G0 measured with a copy of the harness that
+  passed it.
 - Tests written for one interface are proven against a throwaway reference
   of that interface before the tickets, **all of them together**, not only the
   group that is easy to reference: a text check over the entry point, a

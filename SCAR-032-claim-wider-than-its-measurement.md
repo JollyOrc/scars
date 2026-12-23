@@ -93,5 +93,14 @@ one path that shows nothing proves nothing about the others.
   "byte for byte" the same after the change; only the PDFs had been compared,
   and the written `.typ` gained 8 lines (two tests had to be updated at G4 —
   SCAR-046).
+- A finding about a mode ("single pages are not affected") names the kinds
+  of input it was measured on, and every kind the rule treats differently is
+  measured or listed as not measured. A sentence about what the code does is
+  read in the code before it is written into a story. Example (2026-12-23,
+  RPG Publisher #117 G1): "0 of 40 single-page exports had a region crossing"
+  was measured on text regions only and first drafted as "single pages are
+  not affected"; the same draft said from memory that pairs get no break
+  from the passes. Reading `keepPass` showed they do, and G2 found pairs
+  pushed across a page on single pages (13 PDF-confirmed books, #119).
 - Applies next to: compiler and renderer APIs with several entry points,
   limits and counts offered as choices, performance and size findings.
