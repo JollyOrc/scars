@@ -83,5 +83,20 @@ gets.
   preview compiles once while the export balances two-column sections in
   up to four compiles, and a single compile let a section overflow into
   the text after it in 19 of 24 test books.
+- A fix that moves content on a page is checked on what it moved the content
+  into, not only on the content it was made for. Each end-to-end test of such
+  a fix also asserts that no text lies on other text and that nothing new
+  leaves the page, read from the finished output, with the layout before the
+  fix as the control. The rendered pages of the test inputs are looked at
+  before the ticket is done. A fix that can make a page unreadable needs a
+  test inside the product that falls back to the layout before it. Example
+  (2026-12-24, RPG Publisher #117, found at #119): a page break kept a box
+  and its introduction together after column balancing had fixed the height
+  of the column section; the section then ran over the text below it. The
+  tests asked whether the kept text stood together or was warned about, and
+  were green, also on a book whose page had text over text; the manual check
+  passed on other books. In 55 books with such a box, 11 had unreadable lines
+  after the fix and none before it. One rendered page showed it. The export
+  now tests every column section before it accepts the new layout.
 - Applies next to: previews, cover pages, headers and footers, fonts per role,
   anything that is judged by looking at it.

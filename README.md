@@ -200,6 +200,8 @@ State the content the output must have (text, fonts, images) in every
 end-to-end criterion and manual check, keep a guard test that shows the blank
 result, and ask testers to report anything odd the list did not mention.
 Content in a container that cannot break is tested with more than it holds.
+A fix that moves content is also tested for text over text on the page it
+moves it to.
 
 **Stale screens** (SCAR-016)
 A control must read the state when it is used, not the one captured while it was
