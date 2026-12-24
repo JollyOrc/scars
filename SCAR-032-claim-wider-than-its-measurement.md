@@ -102,5 +102,11 @@ one path that shows nothing proves nothing about the others.
   not affected"; the same draft said from memory that pairs get no break
   from the passes. Reading `keepPass` showed they do, and G2 found pairs
   pushed across a page on single pages (13 PDF-confirmed books, #119).
+- A comparison over generated inputs reports how many **distinct** inputs
+  it ran and how often each outcome occurred, not only the number of rounds.
+  Example (2026-12-24, RPG Publisher #113): 300,000 rounds gave no
+  difference, but near-equal counts per outcome showed that the random
+  generator repeated itself; the run was done again with a better generator
+  and counted 219,975 distinct inputs.
 - Applies next to: compiler and renderer APIs with several entry points,
   limits and counts offered as choices, performance and size findings.

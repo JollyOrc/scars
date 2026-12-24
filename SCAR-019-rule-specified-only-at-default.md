@@ -73,6 +73,14 @@ structure differently (here: level `L − 1` is no longer the top level when
   four margins of 20 mm; columns and page pictures failed on it from 1.4.0
   (#62, #65), since no test used it, and #116's tests had moved to margins
   1 mm apart once the crash was seen.
+- A rule with a chain of fallbacks (a note's value, else a setting, else
+  another setting) has one example with **every link empty, as the product
+  ships**, and one with a refused value at each link; each message says which
+  link the value came from. An example called "empty everywhere" names the
+  value of every link. Example (2026-12-24, RPG Publisher #113): the story's
+  row "empty everywhere" had the last link set to `Export`; the shipped
+  default is empty, so every first publish was refused with "name a folder,
+  not the vault root", a value nobody had written, from 1.0.0 to 1.5.0.
 - Applies next to: page-number position and format (US-018), heading levels,
   numbering patterns, thresholds such as `cropWarningPercent`, column counts
   and any future per-preset rule.
