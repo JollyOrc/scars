@@ -76,6 +76,24 @@ measurement of the chosen approach.
   date format `unzip -l` prints); one full pass in a Linux container then
   found a second (the sample-vault generator's compressed bytes), both
   fixed before the next run.
+- A defect found in a user's real document is run on a copy of that
+  document before its ticket is closed, not at the release: the whole flow
+  through the fixed code, and the user's own run where the harness takes
+  another path. The analysis also asks what the cure does to everything
+  after it, not only whether the reported spot is right. Example
+  (2026-12-24, RPG Publisher #116): the ticket was closed on invented books
+  and the check of the owner's rulebook was put off to the release. There
+  the export found the unneeded page break, but taking it out pushed a later
+  box across a spread, so the old layout stayed without a word; the PDF was
+  byte-identical to the one before the fix. The ticket was reopened and the
+  release held.
+- Before a release tag, the full gate runs once with every tool hidden that
+  the CI machine does not have (taken off the `PATH`), each step to the end.
+  A test that needs such a tool looks for it on the `PATH`, never at a fixed
+  path, and skips when it is missing. Example (2026-12-24, RPG Publisher
+  1.5.1): 11 tests called the Typst program at a fixed Mac path; the gate was
+  green on the Mac, the tagged run failed on Linux, and the tag had to be
+  moved. The gate without Typst then passed in five minutes.
 - Applies next to: freezes and hangs, timing and rendering in the live
   application, platform-specific file handling, anything a container or a
   headless run cannot show.
