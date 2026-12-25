@@ -20,6 +20,15 @@ one failure: a guard (only `readNote` may read note text) that the new code
 broke. It was seen only after the commit; the code was fixed and the
 unpushed commit amended.
 
+An old result read as a new one (2026-12-25, RPG Publisher #123): the gate
+script was not executable and never started. Its error message had been sent
+to `/dev/null`, and the summary file of the previous ticket's run still lay in
+its place, all green. The agent reported a green gate, and the owner approved
+the commit and push on that word. It was noticed only while preparing release
+1.6.0: every step had the same timing as in the older run, and the count
+lacked the ten new tests. The gate, then really run, was green, and so was CI
+on that commit.
+
 ## The Trap
 
 - Tests existed but were not all run (or all passing) at release time.
@@ -27,6 +36,9 @@ unpushed commit amended.
 - Some failing tests were silently known but treated as "will fix next
   iteration", without being tracked or skipped explicitly. This makes it
   impossible to distinguish "known acceptable red" from "new regression".
+
+- A result file looks the same whether it was written a minute ago or
+  yesterday, and a hidden error looks the same as no error.
 
 ## The Circuit Breaker
 
@@ -44,6 +56,12 @@ unpushed commit amended.
   reading its output, and the gate's output is not piped through a filter
   (`grep`, `tail`) that replaces its exit code. Run the gate and the commit as
   two steps when the result has to be read first.
+- Before a gate is called green, prove that this run made the result: note the
+  time before the start; the runner's own exit code is 0; every log and the
+  summary are newer than the start; every expected step is listed; and the
+  test count has changed by the tests just added. The runner's error output is
+  never discarded. A result that fails one of these is "not run", and is
+  reported so. Example: The Wound, 2026-12-25.
 - The build/release command must run the full test suite and **block on any
   failure**. A release that skips this step is not a release; it is a gamble.
   (Obsidian2Typst: fixed in v0.10.0, `npm run build` now runs tests first.
@@ -103,3 +121,6 @@ unpushed commit amended.
   follow-up commit, and the search found six older stories (US-010 to
   US-020) that had said "not released" since 1.1.1, 1.2.0 and 1.4.0, while
   the index already named their releases.
+  Recurrence (2026-12-25, RPG Publisher 1.6.0): this search was left out
+  again; US-024 and the index still read "not released" after the release was
+  published, and needed the follow-up commit `22fb76f`.
